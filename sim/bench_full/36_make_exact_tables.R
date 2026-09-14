@@ -202,23 +202,29 @@ writeLines(c(
 
 ## ═══ 7. tab_supp_by_{n,rho,arch,m}_primary ══════════════════════════════════
 supp_axis <- function(ax, var, var_label, levels_fmt) {
+  # side-by-side regimes: one row per method and level, sigma_g2 = 0 | 0.5
   D <- read_axis(EX, ax)
   D <- D[D$method %in% ROSTER, ]
   lv <- sort(unique(D[[var]]))
+  cell <- function(mm, l, sg) {
+    s <- D[D$method == mm & D[[var]] == l & D$sigma_g2 == sg, ]
+    sprintf("%.2f & %.2f & %.2f & %.2f",
+            mean(s$f1), mean(s$recall), mean(s$precision), mean(s$K_hat))
+  }
   body <- character(0)
-  for (l in lv) for (sg in c(0, 0.5)) {
+  for (l in lv) {
     body <- c(body,
       "\\midrule"[length(body) > 0],
-      sprintf("\\multicolumn{5}{c}{\\textbf{%s, $\\sigma_g^2=%s$}} \\\\",
-              sprintf(levels_fmt, l), format(sg)),
-      vapply(ROSTER, function(mm) {
-        s <- D[D$method == mm & D[[var]] == l & D$sigma_g2 == sg, ]
-        sprintf("%s & %.2f & %.2f & %.2f & %.2f \\\\", DISPLAY[mm],
-                mean(s$f1), mean(s$recall), mean(s$precision), mean(s$K_hat))
-      }, character(1)))
+      sprintf("\\multicolumn{9}{l}{\\textbf{%s}} \\\\", sprintf(levels_fmt, l)),
+      vapply(ROSTER, function(mm)
+        sprintf("%s & %s & %s \\\\", DISPLAY[mm], cell(mm, l, 0), cell(mm, l, 0.5)),
+        character(1)))
   }
-  c("\\begin{tabular}{lrrrr}", "\\toprule",
-    "Method & $\\overline{F_1}$ & Recall & Precision & $\\overline{\\hat K}$ \\\\",
+  c("\\begin{tabular}{lrrrrrrrr}", "\\toprule",
+    "& \\multicolumn{4}{c}{$\\sigma_g^2=0$} & \\multicolumn{4}{c}{$\\sigma_g^2=0.5$} \\\\",
+    "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}",
+    paste("Method & $\\overline{F_1}$ & Rec. & Prec. & $\\overline{\\hat K}$",
+          "& $\\overline{F_1}$ & Rec. & Prec. & $\\overline{\\hat K}$ \\\\"),
     "\\midrule", body[body != ""], "\\bottomrule", "\\end{tabular}")
 }
 writeLines(supp_axis("01_scaling_n", "n", "n", "$n=%d$"),
@@ -240,20 +246,25 @@ arch_raw <- do.call(rbind, lapply(arch_fs, function(f) {
 write.csv(arch_raw, file.path(EX, "03_arch_raw.csv"), row.names = FALSE)
 if ("signal" %in% names(arch_raw)) {
   D <- arch_raw[arch_raw$method %in% ROSTER, ]
+  cell <- function(mm, l, sg) {
+    s <- D[D$method == mm & D$signal == l & D$sigma_g2 == sg, ]
+    sprintf("%.2f & %.2f & %.2f & %.2f",
+            mean(s$f1), mean(s$recall), mean(s$precision), mean(s$K_hat))
+  }
   body <- character(0)
-  for (l in c("weak", "medium", "strong")) for (sg in c(0, 0.5)) {
+  for (l in c("weak", "medium", "strong")) {
     body <- c(body,
       "\\midrule"[length(body) > 0],
-      sprintf("\\multicolumn{5}{c}{\\textbf{%s signal, $\\sigma_g^2=%s$}} \\\\",
-              l, format(sg)),
-      vapply(ROSTER, function(mm) {
-        s <- D[D$method == mm & D$signal == l & D$sigma_g2 == sg, ]
-        sprintf("%s & %.2f & %.2f & %.2f & %.2f \\\\", DISPLAY[mm],
-                mean(s$f1), mean(s$recall), mean(s$precision), mean(s$K_hat))
-      }, character(1)))
+      sprintf("\\multicolumn{9}{l}{\\textbf{%s signal}} \\\\", l),
+      vapply(ROSTER, function(mm)
+        sprintf("%s & %s & %s \\\\", DISPLAY[mm], cell(mm, l, 0), cell(mm, l, 0.5)),
+        character(1)))
   }
-  writeLines(c("\\begin{tabular}{lrrrr}", "\\toprule",
-    "Method & $\\overline{F_1}$ & Recall & Precision & $\\overline{\\hat K}$ \\\\",
+  writeLines(c("\\begin{tabular}{lrrrrrrrr}", "\\toprule",
+    "& \\multicolumn{4}{c}{$\\sigma_g^2=0$} & \\multicolumn{4}{c}{$\\sigma_g^2=0.5$} \\\\",
+    "\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}",
+    paste("Method & $\\overline{F_1}$ & Rec. & Prec. & $\\overline{\\hat K}$",
+          "& $\\overline{F_1}$ & Rec. & Prec. & $\\overline{\\hat K}$ \\\\"),
     "\\midrule", body[body != ""], "\\bottomrule", "\\end{tabular}"),
     file.path(OUT, "tab_supp_by_arch_primary.tex"))
 } else cat("NOTE: 03_arch_raw.csv lacks 'signal' — arch table skipped\n")
