@@ -54,8 +54,8 @@ atomic_save <- function(obj, fn) {
 
 ## ── C. semisynthetic (42) ────────────────────────────────────────────────────
 LOCI <- list(
-  chr1 = "data/1000g/locus_chr1_1000g.rds",
-  chr6 = "data/1000g/locus_chr6_1000g.rds")
+  chr1 = Sys.getenv("LOCUS_CHR1", "data/1000g/locus_chr1_1000g.rds"),
+  chr6 = Sys.getenv("LOCUS_CHR6", "data/1000g/locus_chr6_1000g.rds"))
 BETA <- c(0.7, 0.5, 0.4); TAU <- 0.5
 DIR42 <- "results/bench_full_exact/42_semisynth_matching"
 pick_causals <- function(R, K, seed, r_thr = 0.3) {

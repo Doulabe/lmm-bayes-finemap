@@ -7,7 +7,7 @@
 # ==============================================================================
 R_BOOT <- 2000L
 IN  <- "results/bench_full_exact/42_semisynth_matching"
-OUT <- "results/tables"
+OUT <- Sys.getenv("CBF_TABLE_DIR", "results/tables"); dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 
 fs <- list.files(IN, pattern = "^chr.*rds$", full.names = TRUE)
 M <- do.call(rbind, lapply(fs, function(f) readRDS(f)$rows))

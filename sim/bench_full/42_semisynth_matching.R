@@ -21,8 +21,8 @@ source("R/CBF_LMM_exact.R")
 for (p in c("BGLR", "hibayes", "rrBLUP", "susieR")) loadNamespace(p)
 
 LOCI <- list(
-  chr1 = "data/1000g/locus_chr1_1000g.rds",
-  chr6 = "data/1000g/locus_chr6_1000g.rds")
+  chr1 = Sys.getenv("LOCUS_CHR1", "data/1000g/locus_chr1_1000g.rds"),
+  chr6 = Sys.getenv("LOCUS_CHR6", "data/1000g/locus_chr6_1000g.rds"))
 BETA <- c(0.7, 0.5, 0.4); K_TRUE <- 3L; TAU <- 0.5
 REGIMES <- c(0, 0.5)
 OUT_DIR <- "results/bench_full_exact/42_semisynth_matching"

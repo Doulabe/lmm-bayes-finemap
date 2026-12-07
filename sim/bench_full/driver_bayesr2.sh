@@ -2,7 +2,7 @@
 # Relaunch of the BayesR long-chain sequence with exit-code checks.
 # A failed step prints BAYESR-CHAIN-FAILED and aborts; the success
 # sentinel BAYESR-DONE-ALL is printed only if all three steps exit 0.
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../.."   # repository root
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 
 run_step() {
