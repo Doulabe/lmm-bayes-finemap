@@ -24,6 +24,63 @@ development.
 > Reference: K. N. Doulabe and L. Lakhal-Chaieb, *Conditional Bayes-Factor
 > Selection with an Adaptive Polygenic Background*, 2026 (submitted).
 
+## Current version: leave-neighbourhood-out background
+
+The manuscript now uses a **leave-neighbourhood-out** background as the primary
+procedure, implemented in [`R/CBF_LMM_nbhd.R`](R/CBF_LMM_nbhd.R). For a
+candidate `j` at step `k`, the kernel is built from the regional markers
+outside the LD neighbourhood (`r^2 >= t`, default `t = 0.25`) of the candidate
+**and** of the selected variants. The candidate-only background described
+above (`R/CBF_LMM_exact.R`) is the special case `t > 1` and is kept as a
+comparator.
+
+- **Kernels**: one eigendecomposition of `X X'`, then a low-rank Woodbury
+  update per excluded set (checked against brute force by
+  `sim/bench_full/88_nbhd_validation.R`).
+- **Ranking**: the same conjugate Bayes factor with the variance ratio
+  marginalised (`delta_eval = "marginal"`), or the REML plug-in with the score
+  statistic (`delta_eval = "reml", rank_by = "score"`), which selects the same
+  sets in the reported experiments.
+- **Stopping**: profile-ML eBIC with both models fitted under the kernel of
+  the enlarged model (`stop = "same"`, the default). `stop = "path"` uses each
+  model's own kernel and is reported as a sensitivity analysis only.
+- **Screening**: the `top_c = 30` candidates with the largest conditional
+  least-squares statistic are evaluated at each step.
+
+```r
+source("R/CBF_LMM_exact.R"); source("R/CBF_LMM_nbhd.R")
+fit <- CBF_LMM_stepwise_nbhd(y, X, thr = 0.25, top_c = 30L, K_max = 10L)
+fit$indices
+```
+
+A self-contained run is in [`examples/nbhd_example.R`](examples/nbhd_example.R).
+
+| Script (`sim/bench_full/`) | Content |
+|---|---|
+| `02_utils_matching.R`, `03_utils_fixed_kernel.R` | one-to-one LD matching metric, fixed-kernel and least-squares stepwise baselines |
+| `59_fixed_kernel_baselines.R`, `59b_`, `59c_` | fixed-kernel (MLMM-type) and least-squares comparators, controlled and GEUVADIS |
+| `68_susie_decision_rules.R` | SuSiE read by credible-set lead and by PIP thresholds |
+| `88_nbhd_validation.R` | numerical validation of the low-rank kernel updates |
+| `89_semisynth_nbhd.R` | 1000 Genomes semi-synthetic experiment (`--sens` for the threshold and screening sensitivity) |
+| `90_controlled_nbhd.R`, `93_topk_nbhd.R` | controlled block-LD design and fixed-size ranking |
+| `91_geuvadis_nbhd.R`, `96_geuvadis_nbhd_table.R` | GEUVADIS cis-eQTL application |
+| `97_nbhd_tau_gamma.R` | slab variance and eBIC penalty on the reference cell |
+| `98_corr_causals_nbhd.R` | causal variants sharing an LD block |
+| `100_semisynth_t1_same.R` | stopping-rule ablation of the candidate-only background |
+| `102_geuvadis_structured.R` | structured sample (GEUVADIS Europeans and Yoruba pooled), background from the window, from other windows, or from population labels |
+| `103_geuvadis_dose.R` | strength of the regional background, paired across values |
+| `95_nbhd_tables.R`, `99_nbhd_tables_extra.R`, `104_geuvadis_tables.R` | tables (written to `results/tables`, or to `$CBF_TABLE_DIR`) |
+
+The scripts are run from the repository root. `89_` and `100_` read the two
+1000 Genomes panels from the environment variables `LOCUS_CHR1` and
+`LOCUS_CHR6` (same `.rds` format as below). `102_` and `103_` read, under
+`data/geuvadis/`, the per-window genotype files of the GEUVADIS application for
+the European individuals (`loci/`) and for the Yoruba individuals
+(`loci_yri/`), the sample lists, and `geuvadis_covariates.csv` with one
+`ancestry` label per sample. These inputs are public and are not redistributed
+here. Sections below this point describe the earlier candidate-only campaign,
+whose stored results serve as comparators.
+
 The method is positioned as a **second-stage refinement tool** downstream of a
 genome-wide screen or a marginal Bayesian fine-mapper (e.g. SuSiE), not as a
 replacement for them: it returns a compact, parsimony-controlled set of
@@ -33,7 +90,8 @@ candidates.
 
 | Paper | Code | Status |
 |---|---|---|
-| **CBF-LMM** (primary: exact `K_jk` + profile-ML eBIC) | `CBF_LMM_stepwise_exact()` in `R/CBF_LMM_exact.R` (defaults: `delta_eval = "marginal"`) | primary |
+| **CBF-LMM** (primary: leave-neighbourhood-out kernel, `t = 0.25`, common-kernel eBIC) | `CBF_LMM_stepwise_nbhd()` in `R/CBF_LMM_nbhd.R` | primary |
+| Candidate-only background (`t > 1`, exact `K_jk`, own-kernel eBIC) | `CBF_LMM_stepwise_exact()` in `R/CBF_LMM_exact.R` (defaults: `delta_eval = "marginal"`) | comparator |
 | Per-candidate REML plug-in for $\delta$ | `CBF_LMM_stepwise_exact(delta_eval = "reml")` | sensitivity |
 | Conditional Score-LMM ranking ablation | `CBF_LMM_stepwise_exact(rank_by = "score")` | ablation |
 | Amortised pool-kernel variant (`G_k` for all candidates) | `CBF_LMM_stepwise()` = `MS_L_LMM_stepwise_fast()` | variant (Appendix B) |
@@ -136,6 +194,8 @@ design (Appendix D of the manuscript).
 │   ├── LMM_reml_bf.R             Plug-in REML-BF evaluation (delta_eval = "reml")
 │   ├── LMM_stepwise_mixtau.R     Mixture-slab variant (sensitivity)
 │   ├── LMM_stepwise_pathavg.R    Path-averaged variant (exploratory)
+│   ├── CBF_LMM_exact.R           Candidate-only background (exact K_jk)
+│   ├── CBF_LMM_nbhd.R            Leave-neighbourhood-out background (primary)
 │   └── CBF_LMM.R                 Paper-facing alias CBF_LMM_stepwise()
 ├── sim/                       Simulation and benchmark scripts
 │   ├── bench_full/               Full reproducibility pipeline
@@ -183,6 +243,7 @@ design (Appendix D of the manuscript).
 │   └── validate_lmm_bayes.R      Six-check internal validation (V1–V6)
 ├── examples/                  Minimal demos
 │   ├── quickstart.R              20-line single-dataset demo
+│   ├── nbhd_example.R            Leave-neighbourhood-out demo on simulated data
 │   ├── simulation_example.R      One anchor cell with full pipeline
 │   ├── real_data_example.R       Minimal mouse-BMI analysis
 │   └── delta_profile_diagnostic.R  δ-profile QC plot (REML-BF vs MBF rule)
