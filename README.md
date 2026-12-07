@@ -125,6 +125,11 @@ R >= 4.0 with the CRAN packages listed in [`INSTALL.md`](INSTALL.md)
 (`susieR`, `rrBLUP`, `BGLR`, `hibayes`, `data.table` for the comparators and
 tables). The method itself needs base R only.
 
+The results of the manuscript were obtained with R 4.4.3 and `susieR` 0.14.2,
+`rrBLUP` 4.6.3, `BGLR` 1.1.4 and `hibayes` 3.1.0. SuSiE after LMM whitening
+is run by `103_geuvadis_dose.R`, which whitens the outcome and the genotypes
+by the kernel of the seven other windows before calling `susieR::susie`.
+
 ## Citation
 
 ```
