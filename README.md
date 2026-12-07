@@ -80,7 +80,7 @@ All scripts are run from the repository root and write to
 | `90_controlled_nbhd.R`, `93_topk_nbhd.R` | controlled block-LD design and fixed-size ranking |
 | `89_semisynth_nbhd.R` | 1000 Genomes semi-synthetic experiment (`--sens` for threshold and screening sensitivity) |
 | `100_semisynth_t1_same.R` | stopping-rule ablation of the candidate-only background |
-| `102_geuvadis_structured.R` | structured sample (GEUVADIS Europeans and Yoruba pooled), background from the window, from other windows, or from population labels |
+| `102_geuvadis_structured.R` | GEUVADIS windows (Europeans and Yoruba pooled) without background and with a regional background; the script also runs two other background regimes that the manuscript does not use |
 | `103_geuvadis_dose.R` | strength of the regional background, paired across values |
 | `97_nbhd_tau_gamma.R` | slab variance and eBIC penalty on the reference cell |
 | `98_corr_causals_nbhd.R` | causal variants sharing an LD block |
@@ -115,7 +115,7 @@ No data are redistributed. All inputs are public.
 - **GEUVADIS** (`26_`, `91_`, `102_`, `103_`). Expression from ArrayExpress
   E-GEUV-1 and 1000 Genomes phase-3 genotypes of eight cis windows, under
   `data/geuvadis/`. `26_geuvadis_eqtl.R` documents the files for the European
-  sample (`loci/`). The structured-sample experiments also read the same
+  sample (`loci/`). Scripts `102_` and `103_` also read the same
   windows for the Yoruba sample (`loci_yri/`), the sample lists and
   `geuvadis_covariates.csv` with one `ancestry` label per sample.
 

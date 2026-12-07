@@ -45,7 +45,7 @@ for (m in ord) L <- c(L, paste0(lab[m], " & ", paste(sapply(rgA, function(r) { x
   paste0(f2(x$K), " & ", f3(x$f1), " (", f3(x$f1se), ")") }), collapse = " & "), " \\\\"))
 L <- c(L, "\\bottomrule", "\\end{tabular}"); writeLines(L, file.path(out, "tab_geuvadis_structured.tex"))
 ## LaTeX 2: dose-response
-rgD <- c("sg0.05", "sg0.10", "sg0.25", "sg0.50"); ordD <- c("NB_BF", "SuSiE_cs_top", "SuSiE_adj_cs_top", "SuSiE_white_cs_top", "OLS_eBIC", "FK_other", "FK_refit", "T1_BF")
+rgD <- c("sg0.05", "sg0.10", "sg0.25", "sg0.50"); ordD <- c("NB_BF", "SuSiE_cs_top", "SuSiE_white_cs_top", "OLS_eBIC", "FK_refit", "T1_BF")
 L <- c("\\begin{tabular}{l cc cc cc cc}", "\\toprule",
        " & \\multicolumn{2}{c}{$\\sigma_g^2=0.05$} & \\multicolumn{2}{c}{$\\sigma_g^2=0.10$} & \\multicolumn{2}{c}{$\\sigma_g^2=0.25$} & \\multicolumn{2}{c}{$\\sigma_g^2=0.50$} \\\\",
        "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
