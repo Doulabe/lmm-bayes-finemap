@@ -1,4 +1,4 @@
-# CBF-LMM: Conditional Bayes-Factor Selection with an Adaptive Polygenic Background
+# CBF-LMM: Conditional Bayes-Factor selection with an adaptive polygenic background
 
 Code of the manuscript
 
