@@ -9,7 +9,7 @@
 # Usage: Rscript sim/bench_full/95_nbhd_tables.R
 # ==============================================================================
 RT <- "results/bench_full_exact"; OUT <- Sys.getenv("CBF_TABLE_DIR", "results/tables"); dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
-LAB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background ($t=1$)",
+LAB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background ($t>1$)",
          FK_refit = "Fixed kernel, MLMM", FK_excl = "Fixed kernel, candidate excluded",
          OLS_eBIC = "Least squares, eBIC", SuSiE_cs_top = "SuSiE, credible-set lead",
          SuSiE_pip99 = "SuSiE, PIP $>0.99$", BayesB = "BayesB", BayesR = "BayesR", LMM_scan = "LMM scan")

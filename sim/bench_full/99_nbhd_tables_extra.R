@@ -46,7 +46,7 @@ if (length(fs)) {
   kk <- Reduce(intersect, lapply(split(tg$rep, tg$sg), unique)); R <- R[R$rep %in% kk, ]
   LR <- c(NB_BF = "Primary ($t=0.25$, $c_{\\max}=30$, $\\tau^2=0.04$, $\\gamma=1$)", t0.10 = "$t=0.10$", NB_BF_t0.50 = "$t=0.50$", top100 = "$c_{\\max}=100$",
           tau0.01 = "$\\tau^2=0.01$", tau0.10 = "$\\tau^2=0.10$", tau0.25 = "$\\tau^2=0.25$", gam0.5 = "$\\gamma=0.5$", gam1.5 = "$\\gamma=1.5$",
-          NB_BF_path = "Stopping, each model under its own kernel", NB_SC = "REML plug-in and score ranking", CBF_LMM = "Candidate-only background ($t=1$)")
+          NB_BF_path = "Stopping, each model under its own kernel", NB_SC = "REML plug-in and score ranking", CBF_LMM = "Candidate-only background ($t>1$)")
   body <- vapply(names(LR), function(m) sprintf("%s & %s & %s \\\\", LR[[m]], row4(R[R$method == m & R$sg == 0, ]), row4(R[R$method == m & R$sg == 0.5, ])), "")
   wr(c(HEAD8, body, "\\bottomrule", "\\end{tabular}"), "tab_sens_reference.tex")
   cat("reference cell, replicates per regime:", length(kk), "\n")
@@ -64,7 +64,7 @@ cat("top-5 pooled, 8 cells:", pool(0), pool(0.5), " 7 cells n<=1000:", pool(0, s
 wr(c("\\begin{tabular}{lcc}", "\\toprule", "Method & \\multicolumn{2}{c}{Top-$K^\\star$ recall} \\\\", "\\cmidrule(lr){2-3}", "& $\\sigma_g^2=0$ & $\\sigma_g^2=0.5$ \\\\", "\\midrule",
      sprintf("\\textsc{CBF-LMM} & %s & %s \\\\", pool(0), pool(0.5)), "\\midrule",
      "\\multicolumn{3}{l}{\\emph{Separate replicates of the same design}} \\\\",
-     "Candidate-only background ($t=1$) & $0.867\\pm0.006$ & $0.799\\pm0.008$ \\\\", "SuSiE & $0.865\\pm0.006$ & $0.785\\pm0.007$ \\\\",
+     "Candidate-only background ($t>1$) & $0.867\\pm0.006$ & $0.799\\pm0.008$ \\\\", "SuSiE & $0.865\\pm0.006$ & $0.785\\pm0.007$ \\\\",
      "BayesB & $0.852\\pm0.006$ & $0.804\\pm0.007$ \\\\", "BayesR & $0.851\\pm0.007$ & $0.780\\pm0.008$ \\\\", "LMM scan & $0.264\\pm0.004$ & $0.283\\pm0.005$ \\\\",
      "\\bottomrule", "\\end{tabular}"), "tab_primary_topk.tex")
 
@@ -73,7 +73,7 @@ OC <- file.path(RT, "42_semisynth_matching/rows_cache.csv")
 o <- if (file.exists(OC)) read.csv(OC) else { x <- do.call(rbind, lapply(list.files(file.path(RT, "42_semisynth_matching"), pattern = "^chr.*rds$", full.names = TRUE), function(f) readRDS(f)$rows)); write.csv(x, OC, row.names = FALSE); x }
 cols <- c("method", "K_hat", "precision", "recall", "f1", "locus", "sigma_g2", "rep")
 SS <- rbind(P[, cols], o[o$method %in% c("fastlmm", "BSLMM", "BayesR"), cols])
-LB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background ($t=1$)", FK_refit = "Fixed kernel, MLMM", FK_excl = "Fixed kernel, candidate excluded",
+LB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background ($t>1$)", FK_refit = "Fixed kernel, MLMM", FK_excl = "Fixed kernel, candidate excluded",
         OLS_eBIC = "Least squares, eBIC", SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$", fastlmm = "LMM scan", BSLMM = "BayesB", BayesR = "BayesR")
 cell <- function(m, l, sg) { d <- SS[SS$method == m & SS$locus == l & SS$sigma_g2 == sg, ]; stopifnot(nrow(d) == 200); sprintf("%s & %s", f2(mean(d$K_hat)), pm(d$f1)) }
 body <- vapply(names(LB), function(m) sprintf("%s & %s & %s & %s & %s \\\\", LB[[m]], cell(m, "chr1", 0), cell(m, "chr6", 0), cell(m, "chr1", 0.5), cell(m, "chr6", 0.5)), "")
@@ -100,7 +100,7 @@ cat("\nmedian elapsed seconds of the selection path (eigendecomposition excluded
 ## ---- 7. same-block correlated causal variants
 CF <- file.path(RT, "64_corr_causals_nbhd/corr_nbhd_raw.csv")
 if (file.exists(CF)) { cc <- read.csv(CF); cat("\ncorrelated causals: replicates per cell\n"); print(table(cc$method, paste(cc$rho, cc$sigma_g2)))
-  LC <- c(NB_BF = "\\textsc{CBF-LMM}", MS_L_eBIC = "Candidate-only background ($t=1$)", SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$",
+  LC <- c(NB_BF = "\\textsc{CBF-LMM}", MS_L_eBIC = "Candidate-only background ($t>1$)", SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$",
           BSLMM = "BayesB", BayesR = "BayesR", fastlmm = "LMM scan")
   blk <- function(rho) c(sprintf("\\multicolumn{7}{l}{\\emph{$\\rho=%.2f$}} \\\\", rho), vapply(names(LC), function(m) { g <- function(sg) { d <- cc[cc$method == m & cc$rho == rho & cc$sigma_g2 == sg, ]
       sprintf("%s & %s & %s", f2(mean(d$K_hat)), f2(mean(d$tp)), pm(d$f1)) }; sprintf("%s & %s & %s \\\\", LC[[m]], g(0), g(0.5)) }, ""))
@@ -113,7 +113,7 @@ if (file.exists(CF)) { cc <- read.csv(CF); cat("\ncorrelated causals: replicates
 BC <- file.path(RT, "59_controlled_nbhd/tables_by_cell.csv")
 if (file.exists(BC)) { cellm <- read.csv(BC); cat("\ncells per method in tables_by_cell.csv\n"); print(table(cellm$method, cellm$sg))
   if (any(grepl("n3000", cellm$cell))) {
-  LAB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background ($t=1$)", FK_refit = "Fixed kernel, MLMM", FK_excl = "Fixed kernel, candidate excluded",
+  LAB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background ($t>1$)", FK_refit = "Fixed kernel, MLMM", FK_excl = "Fixed kernel, candidate excluded",
            OLS_eBIC = "Least squares, eBIC", SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$", LMM_scan = "LMM scan")
   pl <- function(d, v) c(mean(d[[paste0(v, ".m")]]), sqrt(sum(d[[paste0(v, ".s")]]^2)) / nrow(d))
   rowp <- function(a, sg) { d <- cellm[cellm$method == a & cellm$sg == sg, ]; stopifnot(nrow(d) == 8); d7 <- d[!grepl("n3000", d$cell), ]; f <- pl(d, "f1"); f7 <- pl(d7, "f1")
@@ -124,7 +124,7 @@ if (file.exists(BC)) { cellm <- read.csv(BC); cat("\ncells per method in tables_
   wr(c(HP, blk(0, "Homogeneous noise, $\\sigma_g^2=0$"), "\\midrule", blk(0.5, "Polygenic background, $\\sigma_g^2=0.5$"), "\\bottomrule", "\\end{tabular}"), "tab_primary_aggregate.tex")
   LAB <- c(LAB[c("NB_BF", "SuSiE_cs_top")], BayesB = "BayesB", BayesR = "BayesR")
   wr(c(HP, blk(0, "Homogeneous noise, $\\sigma_g^2=0$"), "\\midrule", blk(0.5, "Polygenic background, $\\sigma_g^2=0.5$"), "\\bottomrule", "\\end{tabular}"), "tab_mcmc_controlled.tex")
-  LA <- c(NB_BF = "\\textsc{CBF-LMM}", NB_SC = "\\textsc{CBF-LMM}, REML plug-in and score", CBF_LMM = "Candidate-only background ($t=1$)", FK_refit = "Fixed kernel, MLMM",
+  LA <- c(NB_BF = "\\textsc{CBF-LMM}", NB_SC = "\\textsc{CBF-LMM}, REML plug-in and score", CBF_LMM = "Candidate-only background ($t>1$)", FK_refit = "Fixed kernel, MLMM",
           FK_excl = "Fixed kernel, candidate excluded", OLS_eBIC = "Least squares, eBIC", SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$",
           LMM_scan = "LMM scan", BayesB = "BayesB", BayesR = "BayesR")
   CL <- c(n0500 = "$n=500$", n1000 = "Ref.", n3000 = "$n=3000$", rho0.80 = "$\\rho=0.80$", rho0.98 = "$\\rho=0.98$", sigweak = "Weak", sigstrong = "Strong", m10000 = "$m=10^4$")
