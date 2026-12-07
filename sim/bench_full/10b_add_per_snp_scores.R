@@ -286,5 +286,5 @@ if (sys.nframe() == 0L) {
               error = function(e) message("ERR ", basename(f), ": ",
                                               conditionMessage(e)))
   }, mc.cores = n_cores, mc.preschedule = FALSE)
-  cat("\nDone. Re-run make_threshold_indep_table.R to refresh table.\n")
+  cat("\nDone.\n")
 }

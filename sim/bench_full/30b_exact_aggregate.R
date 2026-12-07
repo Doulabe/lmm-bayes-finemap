@@ -2,7 +2,7 @@
 # 30b_exact_aggregate.R
 # Build raw CSVs from the exact-rerun payloads (results/bench_full_exact/) and
 # print the pooled aggregate (n >= 1000, REML_stepwise excluded — same pooling
-# rule as make_aggregate_table.R), comparing the exact CBF-LMM row with the
+# rule as the pooled tables), comparing the exact CBF-LMM row with the
 # retired shared-kernel row and the external comparators.
 #
 # Usage: Rscript sim/bench_full/30b_exact_aggregate.R

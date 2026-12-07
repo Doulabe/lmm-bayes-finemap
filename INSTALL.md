@@ -7,8 +7,7 @@
   packages); on macOS install Xcode command-line tools, on Linux any
   recent gcc/clang.
 - Enough RAM for an `n × n` GRM eigendecomposition: ~8 GB suffices for
-  $n \le 3{,}000$ used in the benchmark.  For the mouse BMI application
-  ($n = 1{,}814$, $m = 10{,}346$): ~16 GB recommended.
+  $n \le 3{,}000$ used in the benchmark.
 
 ## R package dependencies
 
@@ -37,10 +36,9 @@ install.packages(c("susieR", "rrBLUP", "BGLR", "hibayes"))
   2020).
 - `rrBLUP` — REML estimator used by the FaST-LMM-equivalent comparator
   and by the plug-in REML sensitivity evaluation of delta.
-- `BGLR` — provides the BSLMM comparator (`model = "BSLMM"`) and the
-  Bayesian-Lasso runner; also ships the Valdar et al. (2006)
-  heterogeneous-stock mouse panel as `data(mice)`.
+- `BGLR` — provides the BayesB comparator (`model = "BayesB"`).
 - `hibayes` — provides the BayesR comparator (`ibrm(method = "BayesR")`).
+- `data.table` — used by the table script `104_geuvadis_tables.R`.
 
 All packages are on CRAN; no GitHub-only dependencies.
 

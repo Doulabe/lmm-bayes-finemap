@@ -10,7 +10,7 @@
 #  is provided by {MS,JS}_L_LMM_stepwise_fast(..., delta_eval = "marginal").
 #
 #  This is a verbatim mirror of plug_in_reml_eBIC_W() in
-#  .../_remlbf_utils.R, the function that produced the REML-BF
+#  an earlier utility file, the function that produced the REML-BF
 #  results reported in the manuscript; keep the two in sync.
 #
 #  Requires rrBLUP (for the per-step REML fit).
