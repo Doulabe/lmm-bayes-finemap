@@ -88,7 +88,7 @@ All scripts are run from the repository root and write to
 | `88_nbhd_validation.R` | validation of the low-rank kernel updates against brute force |
 | `59_`, `59b_`, `59c_fixed_kernel_*.R` | fixed-kernel and least-squares comparators |
 | `68_susie_decision_rules.R` | SuSiE read by credible-set lead and by PIP thresholds |
-| `95_nbhd_tables.R`, `99_nbhd_tables_extra.R`, `104_geuvadis_tables.R` | tables, written to `results/tables` or to `$CBF_TABLE_DIR` |
+| `95_nbhd_tables.R`, `99_nbhd_tables_extra.R`, `104_geuvadis_tables.R`, `106_mcmc_stability_table.R` | tables, written to `results/tables` or to `$CBF_TABLE_DIR` |
 | `105_nbhd_figures.R` | dose-response figure of the GEUVADIS design, written to `results/figures` |
 
 The comparators that are not rerun by the scripts above are read from stored
