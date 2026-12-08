@@ -24,6 +24,6 @@ p <- ggplot(long, aes(sg, v, colour = method, shape = method)) +
   scale_colour_discrete(labels = LAB) + scale_shape_discrete(labels = LAB) +
   scale_x_continuous(breaks = c(0, 0.05, 0.10, 0.25, 0.50), labels = c("0", "0.05", "0.10", "0.25", "0.50")) +
   labs(x = expression("Variance of the regional background " * sigma[g]^2), y = NULL, colour = NULL, shape = NULL) +
-  theme(strip.background = element_blank(), strip.placement = "outside", strip.text = element_text(size = 11), legend.position = "bottom")
+  theme_bw() + theme(strip.background = element_blank(), strip.placement = "outside", strip.text = element_text(size = 11), legend.position = "bottom")
 ggsave(file.path(OUT, "fig_geuvadis_dose.pdf"), p, width = 9, height = 4.6, units = "in")
 print(d[order(d$sg, d$method), c("sg", "method", "n", "K", "f1", "f1se")], digits = 3, row.names = FALSE)
