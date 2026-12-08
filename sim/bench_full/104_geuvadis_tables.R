@@ -6,9 +6,9 @@ A <- fread(file.path(base, "67_geuvadis_structured/geuvadis_structured_raw.csv")
 D <- fread(file.path(base, "68_geuvadis_dose/geuvadis_dose_raw.csv"))
 se <- function(x) sd(x) / sqrt(length(x))
 lab <- c(NB_BF = "CBF-LMM", SuSiE_cs_top = "SuSiE", SuSiE_adj_cs_top = "SuSiE, population adjusted",
-         SuSiE_white_cs_top = "SuSiE after LMM whitening", OLS_eBIC = "OLS forward eBIC",
-         OLS_adj = "OLS forward eBIC, population adjusted", FK_other = "LMM forward, kernel from other windows",
-         FK_refit = "LMM forward, regional kernel", T1_BF = "Bayes factor forward, regional kernel",
+         SuSiE_white_cs_top = "SuSiE after LMM whitening", OLS_eBIC = "Least squares, eBIC",
+         OLS_adj = "Least squares, eBIC, population adjusted", FK_other = "Fixed kernel from the other windows",
+         FK_refit = "Fixed kernel, MLMM", T1_BF = "Candidate-only background",
          SuSiE_pip99 = "SuSiE, PIP $>0.99$")
 summ <- function(X) X[, .(n = .N, K = mean(K_hat), prec = mean(precision), rec = mean(recall),
                           f1 = mean(f1), f1se = se(f1)), by = .(method, regime)]

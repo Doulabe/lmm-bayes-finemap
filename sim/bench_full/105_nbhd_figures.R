@@ -12,7 +12,7 @@ TD <- "results/bench_full_exact/69_geuvadis_tables"; OUT <- "results/figures"; d
 ds <- read.csv(file.path(TD, "dose_summary.csv")); st <- read.csv(file.path(TD, "structured_summary.csv")); st <- st[st$regime == "none", ]
 ds$sg <- as.numeric(sub("sg", "", ds$regime)); st$sg <- 0; d <- rbind(ds, st)
 LAB <- c(NB_BF = "CBF-LMM", SuSiE_cs_top = "SuSiE", SuSiE_white_cs_top = "SuSiE after LMM whitening", OLS_eBIC = "Least squares, eBIC",
-         FK_refit = "Fixed regional kernel", T1_BF = "Candidate-only background")
+         FK_refit = "Fixed kernel, MLMM", T1_BF = "Candidate-only background")
 d <- d[d$method %in% names(LAB), ]; d$method <- factor(d$method, levels = names(LAB)); stopifnot(all(table(d$method) == 5))
 long <- rbind(data.frame(d[, c("method", "sg")], panel = "F1", v = d$f1, se = d$f1se), data.frame(d[, c("method", "sg")], panel = "K", v = d$K, se = NA))
 long$panel <- factor(long$panel, levels = c("F1", "K")); ref <- data.frame(panel = factor("K", levels = c("F1", "K")), y = 3)
