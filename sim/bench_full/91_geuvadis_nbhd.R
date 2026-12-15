@@ -16,7 +16,13 @@ SENSARMS <- list(NB_BF_t0.10 = ARM(thr = 0.10), NB_BF_t0.50 = ARM(thr = 0.50), N
 D       <- "data/geuvadis"
 LOC_DIR <- file.path(D, "loci")
 IN_DIR  <- "results/bench_full_exact/26_geuvadis"
-OUT_DIR <- "results/bench_full_exact/60_geuvadis_nbhd"; BASE_DIR <- "results/bench_full_exact/48_geuvadis_baselines"
+## Phenotype: "raw" = standardized PEER-normalized expression; "adjusted" (CBF_GEU_PHENO=adjusted) =
+## rank-based inverse normal transform, then residuals on sex and subpopulation. Outputs get the suffix _adj.
+PHENO <- Sys.getenv("CBF_GEU_PHENO", "raw"); SFX <- if (PHENO == "adjusted") "_adj" else ""
+geu_y <- function(e, ids) { e <- as.numeric(e); if (PHENO != "adjusted") return(as.numeric(scale(e)))
+  cv <- read.csv("data/geuvadis/geuvadis_covariates.csv"); cv <- cv[match(ids, cv$sample), ]; stopifnot(!anyNA(cv$sex), !anyNA(cv$ancestry))
+  z <- qnorm((rank(e) - 0.375) / (length(e) + 0.25)); as.numeric(scale(resid(lm(z ~ sex + ancestry, data = cv)))) }
+OUT_DIR <- paste0("results/bench_full_exact/60_geuvadis_nbhd", SFX); BASE_DIR <- paste0("results/bench_full_exact/48_geuvadis_baselines", SFX)
 dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
 SAMP    <- file.path(D, "geuvadis_eur_overlap.txt")
 EXPR_GZ <- file.path(D, "GD462.GeneQuantRPKM.50FN.samplename.resk10.txt.gz")
@@ -57,7 +63,7 @@ for (i in seq_len(nrow(GENES))) {
   maf <- colMeans(G) / 2; maf <- pmin(maf, 1 - maf); keep <- maf >= 0.05 & apply(G, 2, sd) > 0
   G <- G[, keep, drop = FALSE]; pos <- pos[keep]; j_lead <- match(g$lead_pos, pos)
   y_row <- expr_rows[[g$gene]]; expr <- as.numeric(y_row[-(1:4)]); names(expr) <- hdr[-(1:4)]
-  y <- as.numeric(scale(as.numeric(expr[ord]))); X <- scale(G); X[!is.finite(X)] <- 0
+  y <- geu_y(expr[ord], ord); X <- scale(G); X[!is.finite(X)] <- 0
   base <- readRDS(file.path(BASE_DIR, paste0(tag, ".rds"))); stopifnot(identical(base$j_lead, j_lead))
   eig <- eigen(tcrossprod(X), symmetric = TRUE)
   fits <- lapply(c(PRIMARY, SENSARMS), function(a) fit_arm(a, y, X, eig, ANCHOR$K_max))

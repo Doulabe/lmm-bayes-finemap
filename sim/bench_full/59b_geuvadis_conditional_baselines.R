@@ -39,8 +39,14 @@ stopifnot(exists("stepwise_baseline"))
 
 D       <- "data/geuvadis"
 LOC_DIR <- file.path(D, "loci")
-IN_DIR  <- "results/bench_full_exact/26_geuvadis"
-OUT_DIR <- "results/bench_full_exact/48_geuvadis_baselines"
+## Phenotype: "raw" = standardized PEER-normalized expression; "adjusted" (CBF_GEU_PHENO=adjusted) =
+## rank-based inverse normal transform, then residuals on sex and subpopulation. Outputs get the suffix _adj.
+PHENO <- Sys.getenv("CBF_GEU_PHENO", "raw"); SFX <- if (PHENO == "adjusted") "_adj" else ""
+geu_y <- function(e, ids) { e <- as.numeric(e); if (PHENO != "adjusted") return(as.numeric(scale(e)))
+  cv <- read.csv("data/geuvadis/geuvadis_covariates.csv"); cv <- cv[match(ids, cv$sample), ]; stopifnot(!anyNA(cv$sex), !anyNA(cv$ancestry))
+  z <- qnorm((rank(e) - 0.375) / (length(e) + 0.25)); as.numeric(scale(resid(lm(z ~ sex + ancestry, data = cv)))) }
+IN_DIR  <- paste0("results/bench_full_exact/26_geuvadis", SFX)
+OUT_DIR <- paste0("results/bench_full_exact/48_geuvadis_baselines", SFX)
 dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
 SAMP    <- file.path(D, "geuvadis_eur_overlap.txt")
 EXPR_GZ <- file.path(D, "GD462.GeneQuantRPKM.50FN.samplename.resk10.txt.gz")
@@ -126,7 +132,7 @@ for (i in seq_len(nrow(GENES))) {
   j_lead <- match(g$lead_pos, pos)
   y_row <- expr_rows[[g$gene]]
   expr  <- as.numeric(y_row[-(1:4)]); names(expr) <- hdr[-(1:4)]
-  y <- as.numeric(scale(as.numeric(expr[ord])))
+  y <- geu_y(expr[ord], ord)
   X <- scale(G); X[!is.finite(X)] <- 0
   orig <- readRDS(file.path(IN_DIR, paste0(tag, ".rds")))
   stopifnot(identical(orig$j_lead, j_lead))

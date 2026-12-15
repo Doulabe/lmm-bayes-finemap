@@ -3,6 +3,12 @@
 # Run from the project root.
 suppressPackageStartupMessages(library(susieR))
 D <- "data/geuvadis"; RES <- "results/bench_full/26_geuvadis"
+## Phenotype: "raw" = standardized PEER-normalized expression; "adjusted" (CBF_GEU_PHENO=adjusted) =
+## rank-based inverse normal transform, then residuals on sex and subpopulation. Outputs get the suffix _adj.
+PHENO <- Sys.getenv("CBF_GEU_PHENO", "raw"); SFX <- if (PHENO == "adjusted") "_adj" else ""
+geu_y <- function(e, ids) { e <- as.numeric(e); if (PHENO != "adjusted") return(as.numeric(scale(e)))
+  cv <- read.csv("data/geuvadis/geuvadis_covariates.csv"); cv <- cv[match(ids, cv$sample), ]; stopifnot(!anyNA(cv$sex), !anyNA(cv$ancestry))
+  z <- qnorm((rank(e) - 0.375) / (length(e) + 0.25)); as.numeric(scale(resid(lm(z ~ sex + ancestry, data = cv)))) }
 GENES <- data.frame(
   tag  = c("ENSG00000164308","ENSG00000197728","ENSG00000166750","ENSG00000203875",
            "ENSG00000198468","ENSG00000124587","ENSG00000230658","ENSG00000174652"),
@@ -33,7 +39,7 @@ for (i in seq_len(nrow(GENES))) {
     if (length(hit)) { y_row <- strsplit(l[hit[1]],"\t")[[1]]; break } }
   close(con)
   expr <- as.numeric(y_row[-(1:4)]); names(expr) <- hdr[-(1:4)]
-  y <- as.numeric(scale(as.numeric(expr[ord])))
+  y <- geu_y(expr[ord], ord)
   X <- scale(G); X[!is.finite(X)] <- 0
   fit <- susie(X, y, L = 10)
   cs <- susie_get_cs(fit, X = X, coverage = 0.95)$cs
@@ -51,5 +57,5 @@ for (i in seq_len(nrow(GENES))) {
               g$gene, length(cs), in_cs, cs_size))
 }
 out <- do.call(rbind, rows)
-write.csv(out, file.path(RES, "susie_cs_summary.csv"), row.names = FALSE)
+write.csv(out, file.path(RES, paste0("susie_cs_summary", SFX, ".csv")), row.names = FALSE)
 cat("saved susie_cs_summary.csv\n")

@@ -118,7 +118,11 @@ No data are redistributed. All inputs are public.
   `data/geuvadis/`. `26_geuvadis_eqtl.R` documents the files for the European
   sample (`loci/`). Scripts `102_` and `103_` also read the same
   windows for the Yoruba sample (`loci_yri/`), the sample lists and
-  `geuvadis_covariates.csv` with one `ancestry` label per sample.
+  `geuvadis_covariates.csv` with one `sex` and one `ancestry` label per sample.
+  The application reported in the manuscript uses `CBF_GEU_PHENO=adjusted` for
+  scripts `34_`, `59b_`, `91_`, `26b_` and `96_`: the expression is rank-based
+  inverse normal transformed and residualized on sex and subpopulation, and the
+  outputs are written with the suffix `_adj`.
 
 ## Installation
 

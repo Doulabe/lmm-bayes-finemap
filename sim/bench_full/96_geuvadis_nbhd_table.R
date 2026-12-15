@@ -3,8 +3,9 @@ TD <- Sys.getenv("CBF_TABLE_DIR", "results/tables"); dir.create(TD, recursive = 
 # cell = K_hat (largest r^2 between a selected variant and the published lead);
 # "=" marks a selected set identical to that of CBF-LMM at t = 0.25.
 # SuSiE column: number of 95% credible sets (size of the set holding the lead or an r^2 >= 0.8 proxy).
-d <- read.csv("results/bench_full_exact/60_geuvadis_nbhd/geuvadis_nbhd_summary.csv")
-cs <- read.csv("results/bench_full/26_geuvadis/susie_cs_summary.csv")
+SFX <- if (Sys.getenv("CBF_GEU_PHENO", "raw") == "adjusted") "_adj" else ""
+d <- read.csv(sprintf("results/bench_full_exact/60_geuvadis_nbhd%s/geuvadis_nbhd_summary.csv", SFX))
+cs <- read.csv(sprintf("results/bench_full/26_geuvadis/susie_cs_summary%s.csv", SFX))
 G <- c("ERAP2", "RPS26", "SLFN5", "SNHG5", "FLVCR1-AS1(1q32)", "PEX6-region", "TRA2A-AS(7p15)", "ZNF266")
 GL <- c("\\textit{ERAP2}", "\\textit{RPS26}", "\\textit{SLFN5}", "\\textit{SNHG5}", "\\textit{FLVCR1-AS1}", "\\textit{PEX6} region", "\\textit{TRA2A} region", "\\textit{ZNF266}")
 M <- c("NB_BF", "NB_BF_t0.10", "NB_BF_t0.50", "CBF_LMM", "FK_refit", "OLS_eBIC")

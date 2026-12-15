@@ -20,11 +20,11 @@ P$key <- paste(P$locus, P$sigma_g2, P$rep); S$key <- paste(S$locus, S$sigma_g2, 
 A <- rbind(P[P$key %in% keys & P$method %in% c("NB_BF", "NB_SC"), ], S[grepl("^NB_", S$method), ])
 stopifnot(all(table(A$method, A$sigma_g2) == 100))
 LS <- c(NB_BF = "Primary ($t=0.25$, $c_{\\max}=30$)", NB_BF_t0.10 = "$t=0.10$", NB_BF_t0.50 = "$t=0.50$", NB_BF_top100 = "$c_{\\max}=100$",
-        NB_BF_path = "Stopping, each model under its own kernel", NB_SC = "REML plug-in and score ranking",
+        NB_BF_path = "Own-kernel stopping", NB_SC = "REML plug-in and score ranking",
         NB_SC_t0.10 = "REML plug-in and score ranking, $t=0.10$", NB_SC_t0.50 = "REML plug-in and score ranking, $t=0.50$")
 body <- vapply(names(LS), function(m) sprintf("%s & %s & %s \\\\", LS[[m]], row4(A[A$method == m & A$sigma_g2 == 0, ]), row4(A[A$method == m & A$sigma_g2 == 0.5, ])), "")
 T1 <- read.csv(file.path(RT, "65_semisynth_t1_same/nbhd_raw.csv")); T1$key <- paste(T1$locus, T1$sigma_g2, T1$rep); stopifnot(setequal(T1$key, keys))
-LT <- c(T0.75_same = "$t=0.75$", T1_same = "Candidate-only background", T1_path = "Candidate-only background, each model under its own kernel", CBF_LMM = "Candidate-only background, each model under its own kernel, no screening")
+LT <- c(T0.75_same = "$t=0.75$", T1_same = "Candidate-only background", T1_path = "Candidate-only, own-kernel stopping", CBF_LMM = "Candidate-only, own-kernel stopping, no screening")
 stopifnot(all(table(T1$method[T1$method %in% names(LT)], T1$sigma_g2[T1$method %in% names(LT)]) == 100))
 body2 <- vapply(names(LT), function(m) sprintf("%s & %s & %s \\\\", LT[[m]], row4(T1[T1$method == m & T1$sigma_g2 == 0, ]), row4(T1[T1$method == m & T1$sigma_g2 == 0.5, ])), "")
 wr(c(HEAD8, body, "\\midrule", body2, "\\bottomrule", "\\end{tabular}"), "tab_sens_semisynth.tex")
@@ -46,7 +46,7 @@ if (length(fs)) {
   kk <- Reduce(intersect, lapply(split(tg$rep, tg$sg), unique)); R <- R[R$rep %in% kk, ]
   LR <- c(NB_BF = "Primary ($t=0.25$, $c_{\\max}=30$, $\\tau^2=0.04$, $\\gamma=1$)", t0.10 = "$t=0.10$", NB_BF_t0.50 = "$t=0.50$", top100 = "$c_{\\max}=100$",
           tau0.01 = "$\\tau^2=0.01$", tau0.10 = "$\\tau^2=0.10$", tau0.25 = "$\\tau^2=0.25$", gam0.5 = "$\\gamma=0.5$", gam1.5 = "$\\gamma=1.5$",
-          NB_BF_path = "Stopping, each model under its own kernel", NB_SC = "REML plug-in and score ranking", CBF_LMM = "Candidate-only background")
+          NB_BF_path = "Own-kernel stopping", NB_SC = "REML plug-in and score ranking", CBF_LMM = "Candidate-only background")
   body <- vapply(names(LR), function(m) sprintf("%s & %s & %s \\\\", LR[[m]], row4(R[R$method == m & R$sg == 0, ]), row4(R[R$method == m & R$sg == 0.5, ])), "")
   wr(c(HEAD8, body, "\\bottomrule", "\\end{tabular}"), "tab_sens_reference.tex")
   cat("reference cell, replicates per regime:", length(kk), "\n")
