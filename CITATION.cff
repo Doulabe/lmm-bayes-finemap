@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: >-
-  CBF-LMM: Conditional Bayes-Factor Selection with an Adaptive
-  Polygenic Background
+  CBF-LMM: adaptive polygenic backgrounds for stepwise variable
+  selection in linear mixed models
 message: >-
   If you use this software, please cite both the manuscript and the
   software itself using the metadata below.
@@ -47,8 +47,8 @@ license: MIT
 preferred-citation:
   type: article
   title: >-
-    Conditional Bayes-Factor Selection with an Adaptive Polygenic
-    Background
+    Adaptive polygenic backgrounds for stepwise variable selection
+    in linear mixed models
   authors:
     - family-names: Doulabe
       given-names: "Kossi N."

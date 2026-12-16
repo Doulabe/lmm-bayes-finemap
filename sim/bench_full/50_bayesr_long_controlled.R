@@ -2,7 +2,7 @@
 # 50_bayesr_long_controlled.R
 # Rerun BayesR ONLY at the long MCMC budget (10,000 iterations / 2,000 burn-in)
 # on the controlled benchmark (four axes, 2,200 replicates), following the
-# chain-length control of Appendix D. Datasets are reconstructed with the
+# chain-length control of the supplementary material. Datasets are reconstructed with the
 # ORIGINAL per-axis seed formulas (30_exact_rerun.R); all other method rows
 # are untouched. Payloads in results/bench_full_exact/<axis>/ are updated IN
 # PLACE atomically (tmp + rename): the short-chain row is preserved as

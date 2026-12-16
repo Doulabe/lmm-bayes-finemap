@@ -1,9 +1,9 @@
-# CBF-LMM: Conditional Bayes-Factor selection with an adaptive polygenic background
+# CBF-LMM: adaptive polygenic backgrounds for stepwise variable selection in linear mixed models
 
 Code of the manuscript
 
-> K. N. Doulabe and L. Lakhal-Chaieb, *Conditional Bayes-Factor Selection with
-> an Adaptive Polygenic Background*, 2026 (submitted).
+> K. N. Doulabe and L. Lakhal-Chaieb, *Adaptive polygenic backgrounds for stepwise
+> variable selection in linear mixed models*, 2026 (submitted).
 
 **CBF-LMM** is a stepwise procedure that refines a candidate region into a
 short set of conditionally supported variants. At each step, the selected
@@ -65,7 +65,7 @@ examples/
   nbhd_example.R          primary procedure on a simulated region
   minimal_example.R       candidate-only background on a simulated region
 sim/
-  validate_lmm_bayes.R    numerical checks of the Bayes factor (appendix)
+  validate_lmm_bayes.R    numerical checks (supplementary Table S1)
   bench_full/             experiments and tables (below)
 ```
 
@@ -151,8 +151,8 @@ v1.4), as described in [`REPRODUCE.md`](REPRODUCE.md).
 ```
 @article{Doulabe2026CBFLMM,
   author  = {Doulabe, Kossi N. and Lakhal-Chaieb, Lajmi},
-  title   = {Conditional Bayes-Factor Selection with an Adaptive
-             Polygenic Background},
+  title   = {Adaptive polygenic backgrounds for stepwise variable
+             selection in linear mixed models},
   journal = {(submitted)},
   year    = {2026}
 }

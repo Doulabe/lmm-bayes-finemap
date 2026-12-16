@@ -47,7 +47,7 @@ directory that contains `susieinf.py`.
 | Table 6, exact identification | `112_geuvadis_priors_table.R` | `results/bench_full_exact/70_geuvadis_priors/tab_geuvadis_exact.tex` |
 | Table 7, GEUVADIS application | `96_geuvadis_nbhd_table.R` | `tab_geuvadis_eqtl.tex` |
 
-### Table 3 (and Tables C.1, C.4, C.7, E.1, E.2)
+### Table 3 (and Tables S2, S5, S8, S11, S12)
 
 ```bash
 # stored campaign of the comparators (SuSiE, BayesB, BayesR, LMM scan, candidate-only background)
@@ -74,7 +74,7 @@ against the stored one before any fit, so that all methods of a table are
 scored on the same replicates. At `n = 3000` every method is restricted to
 the 30 replicates on which CBF-LMM ran.
 
-### Table 4 (and Tables C.2, C.3, C.5, D.1)
+### Table 4 (and Tables S3, S4, S6, S9)
 
 ```bash
 export LOCUS_CHR1=data/1000g/locus_chr1_1000g.rds
@@ -119,7 +119,7 @@ rows. The paired differences of the text are in
 `results/bench_full_exact/69_geuvadis_tables/dose_paired.csv` and the
 results by window in `regional_bylocus_paired.csv`.
 
-### Table 6 (and Table F.2)
+### Table 6 (and Table S15)
 
 ```bash
 Rscript sim/bench_full/108_geuvadis_dose_susieinf.R export            # if not already done
@@ -137,7 +137,7 @@ variances. CBF-LMM ranks by `log BF + logit(pi_j)`. SuSiE and SuSiE-inf
 receive the prior weights `pi_j / sum(pi)`. Table 6 is the uniform scenario
 of the same output.
 
-### Table 7 (and Table F.3)
+### Table 7 (and Table S16)
 
 ```bash
 export CBF_GEU_PHENO=adjusted
@@ -149,33 +149,33 @@ Rscript sim/bench_full/91_geuvadis_nbhd.R                             # CBF-LMM 
 Rscript sim/bench_full/96_geuvadis_nbhd_table.R                       # Table 7
 Rscript sim/bench_full/107_geuvadis_delta.R                           # REML variance ratios quoted in the text
 Rscript sim/bench_full/110_geuvadis_tss_prior.R                       # prior based on the distance to the TSS
-Rscript sim/bench_full/111_geuvadis_tss_table.R                       # Table F.3
+Rscript sim/bench_full/111_geuvadis_tss_table.R                       # Table S16
 ```
 
-Table F.3 is written to
+Table S16 is written to
 `results/bench_full_exact/60_geuvadis_nbhd_adj/tab_geuvadis_tss.tex`.
 
-## Appendices
+## Supplementary material
 
 | Table | Written by | File | Runs |
 |---|---|---|---|
-| B.1, validation checks | console output of `sim/validate_lmm_bayes.R` (closed form, global null, stepwise recovery) and `sim/bench_full/88_nbhd_validation.R` (nesting and low-rank updates, last two rows) | typed | none |
-| C.1, controlled design by cell | `95_nbhd_tables.R`, then `99_nbhd_tables_extra.R` | `tab_controlled_by_cell.tex` | as Table 3 |
-| C.2, 1000 Genomes panels | `95_nbhd_tables.R` | `tab_primary_semisynth.tex` | as Table 4 |
-| C.3, results by panel | `99_nbhd_tables_extra.R` | `tab_semisynth_bylocus_primary.tex` | as Table 4 |
-| C.4, BayesB and BayesR, controlled design | `95_nbhd_tables.R`, then `99_nbhd_tables_extra.R` | `tab_mcmc_controlled.tex` | as Table 3 |
-| C.5, BayesB and BayesR, 1000 Genomes panels | `95_nbhd_tables.R` | `tab_mcmc_semisynth.tex` | as Table 4 |
-| C.6, causal variants in the same block | `99_nbhd_tables_extra.R` | `tab_correlated_causals.tex` | `45_correlated_causals.R --cores 5 --B 100`, then `98_corr_causals_nbhd.R --cores 3` |
-| C.7, recall at a common list size | `99_nbhd_tables_extra.R` | `tab_primary_topk.tex` | `10_`, `10b_`, `19_`, `32_topk_exact.R --cores 5` (comparators), then `93_topk_nbhd.R --cores 4` |
-| D.1, sensitivity on the 1000 Genomes panels | `99_nbhd_tables_extra.R` | `tab_sens_semisynth.tex` | as Table 4 |
-| D.2, runtime | CBF-LMM row from the console line *pooled over the two regimes* of `99_nbhd_tables_extra.R`. Other rows from `36_make_exact_tables.R`, file `results/bench_full_exact/tables_exact/tab_primary_runtime.tex`, where the row named CBF-LMM is the candidate-only background | assembled | as Table 3 |
-| E.1, sensitivity on the reference configuration | `99_nbhd_tables_extra.R` | `tab_sens_reference.tex` | as Table 3, then `97_nbhd_tau_gamma.R --cores 4` |
-| E.2, decision rules of SuSiE | `99_nbhd_tables_extra.R` | `tab_pip_thresholds.tex` | `68_susie_decision_rules.R`, `80_semisynth_design_choices.R` |
-| E.3, chain length of BayesB and BayesR | `106_mcmc_stability_table.R` | `tab_mcmc_stability.tex` | `44_mcmc_stability.R --cores 5 --B 50` |
-| F.1, prior scenarios | descriptive, coded in `109_geuvadis_priors.R` | | |
-| F.2, prior inclusion probabilities | `112_geuvadis_priors_table.R` | `results/bench_full_exact/70_geuvadis_priors/tab_geuvadis_priors.tex` | as Table 6 |
-| F.3, prior based on the distance to the TSS | `111_geuvadis_tss_table.R` | `results/bench_full_exact/60_geuvadis_nbhd_adj/tab_geuvadis_tss.tex` | as Table 7 |
-| G.1, software and settings of the comparators | descriptive | | |
+| S1, validation checks | console output of `sim/validate_lmm_bayes.R` (closed form, global null, stepwise recovery) and `sim/bench_full/88_nbhd_validation.R` (nesting and low-rank updates, last two rows) | typed | none |
+| S2, controlled design by cell | `95_nbhd_tables.R`, then `99_nbhd_tables_extra.R` | `tab_controlled_by_cell.tex` | as Table 3 |
+| S3, 1000 Genomes panels | `95_nbhd_tables.R` | `tab_primary_semisynth.tex` | as Table 4 |
+| S4, results by panel | `99_nbhd_tables_extra.R` | `tab_semisynth_bylocus_primary.tex` | as Table 4 |
+| S5, BayesB and BayesR, controlled design | `95_nbhd_tables.R`, then `99_nbhd_tables_extra.R` | `tab_mcmc_controlled.tex` | as Table 3 |
+| S6, BayesB and BayesR, 1000 Genomes panels | `95_nbhd_tables.R` | `tab_mcmc_semisynth.tex` | as Table 4 |
+| S7, causal variants in the same block | `99_nbhd_tables_extra.R` | `tab_correlated_causals.tex` | `45_correlated_causals.R --cores 5 --B 100`, then `98_corr_causals_nbhd.R --cores 3` |
+| S8, recall at a common list size | `99_nbhd_tables_extra.R` | `tab_primary_topk.tex` | `10_`, `10b_`, `19_`, `32_topk_exact.R --cores 5` (comparators), then `93_topk_nbhd.R --cores 4` |
+| S9, sensitivity on the 1000 Genomes panels | `99_nbhd_tables_extra.R` | `tab_sens_semisynth.tex` | as Table 4 |
+| S10, runtime | CBF-LMM row from the console line *pooled over the two regimes* of `99_nbhd_tables_extra.R`. Other rows from `36_make_exact_tables.R`, file `results/bench_full_exact/tables_exact/tab_primary_runtime.tex`, where the row named CBF-LMM is the candidate-only background | assembled | as Table 3 |
+| S11, sensitivity on the reference configuration | `99_nbhd_tables_extra.R` | `tab_sens_reference.tex` | as Table 3, then `97_nbhd_tau_gamma.R --cores 4` |
+| S12, decision rules of SuSiE | `99_nbhd_tables_extra.R` | `tab_pip_thresholds.tex` | `68_susie_decision_rules.R`, `80_semisynth_design_choices.R` |
+| S13, chain length of BayesB and BayesR | `106_mcmc_stability_table.R` | `tab_mcmc_stability.tex` | `44_mcmc_stability.R --cores 5 --B 50` |
+| S14, prior scenarios | descriptive, coded in `109_geuvadis_priors.R` | | |
+| S15, prior inclusion probabilities | `112_geuvadis_priors_table.R` | `results/bench_full_exact/70_geuvadis_priors/tab_geuvadis_priors.tex` | as Table 6 |
+| S16, prior based on the distance to the TSS | `111_geuvadis_tss_table.R` | `results/bench_full_exact/60_geuvadis_nbhd_adj/tab_geuvadis_tss.tex` | as Table 7 |
+| S17, software and settings of the comparators | descriptive | | |
 
 Files without a directory are written to `CBF_TABLE_DIR`.
 

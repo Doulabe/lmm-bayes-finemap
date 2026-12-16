@@ -1,7 +1,7 @@
 # ==============================================================================
 # validate_lmm_bayes.R
 # Numerical checks of the conditional Bayes factor and of the stepwise
-# procedure (validation table of the appendix).
+# procedure (supplementary Table S1).
 #
 # V1: Bayes factor at delta = 0 against an independent coding of the closed form
 # V2: REML plug-in against the marginalised evaluation at n = 1000
