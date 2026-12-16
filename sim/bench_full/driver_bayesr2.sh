@@ -1,7 +1,7 @@
 #!/bin/bash
 # Relaunch of the BayesR long-chain sequence with exit-code checks.
 # A failed step prints BAYESR-CHAIN-FAILED and aborts; the success
-# sentinel BAYESR-DONE-ALL is printed only if all three steps exit 0.
+# sentinel BAYESR-DONE-ALL is printed only if both steps exit 0.
 cd "$(dirname "$0")/../.."   # repository root
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 
@@ -18,5 +18,4 @@ run_step() {
 
 run_step "50 controlled" Rscript sim/bench_full/50_bayesr_long_controlled.R --cores 5
 run_step "51 secondary"  Rscript sim/bench_full/51_bayesr_long_secondary.R --cores 5
-run_step "52 realdata"   Rscript sim/bench_full/52_bayesr_long_realdata.R
 echo "BAYESR-DONE-ALL $(date)"

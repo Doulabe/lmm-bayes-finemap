@@ -4,7 +4,7 @@
 # candidate-specific engine (K_jk + profile-ML eBIC). Uses the cached .gt
 # locus files and the local expression matrix; comparator rows are cloned from
 # the original per-gene RDS (results/bench_full/26_geuvadis/), with the old
-# shared-kernel row kept as MS_L_eBIC_sharedGk.
+# shared-kernel row kept under the key MS_L_eBIC_sharedGk.
 # Output: results/bench_full_exact/26_geuvadis/<gene>.rds + geuvadis_summary.csv
 # Usage:  Rscript sim/bench_full/34_geuvadis_exact.R
 # ==============================================================================

@@ -8,7 +8,7 @@
 # than from conditional LMM ranking plus eBIC stopping?
 #
 # Cells (same seeds as the corresponding axis scripts):
-#   anchor  (n=1000, m=5000, rho=0.95)  x sg in {0, 0.5}  x 100 reps
+#   reference (n=1000, m=5000, rho=0.95)  x sg in {0, 0.5}  x 100 reps
 #   rho098  (n=1000, m=5000, rho=0.98)  x sg in {0, 0.5}  x 100 reps
 # The CBF arm is NOT recomputed: it is read from the exact-campaign payloads
 # (results/bench_full_exact/01_scaling_n and 02_scaling_rho).

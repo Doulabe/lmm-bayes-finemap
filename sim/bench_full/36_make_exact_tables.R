@@ -84,10 +84,10 @@ writeLines(c(
   "\\bottomrule", "\\end{tabular}"),
   file.path(OUT, "tab_primary_aggregate.tex"))
 
-## ═══ 2. tab_delta_primary (anchor: marginal-exact vs profile-exact) ═════════
+## ═══ 2. tab_delta_primary (reference cell: marginal-exact vs profile-exact) ═════════
 marg <- POOL_EX[POOL_EX$method == "MS_L_eBIC" & POOL_EX$n == 1000 &
                 POOL_EX$rho == 0.95 & POOL_EX$m == 5000, ]
-# restrict to the 01 axis anchor (avoid the axis-duplicated anchors: take the
+# restrict to the reference cell of axis 01 (avoid the duplicates of the reference cell across axes: take the
 # rows read from 01_scaling_n only — reread that axis alone)
 A01 <- read_axis(EX, "01_scaling_n")
 marg <- A01[A01$method == "MS_L_eBIC" & A01$n == 1000, ]

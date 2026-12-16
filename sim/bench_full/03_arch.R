@@ -1,12 +1,12 @@
 # ==============================================================================
 # 03_arch.R
-# Signal-strength scaling around the mixed beta architecture (Q1=(c) anchor).
+# Signal-strength scaling around the mixed beta architecture (reference).
 # Three signal levels (weak, medium, strong) all preserve the
 # 1-strong + 2-moderate + 2-weak ratio.
 #
 # Levels:
 #   weak:    beta = (0.4, 0.2, 0.2, 0.1, 0.1)
-#   medium:  beta = (0.8, 0.4, 0.4, 0.2, 0.2)   (= ANCHOR)
+#   medium:  beta = (0.8, 0.4, 0.4, 0.2, 0.2)   (reference)
 #   strong:  beta = (1.6, 0.8, 0.8, 0.4, 0.4)
 #
 # 3 signal levels x sigma_g2 in {0, 0.5} -> 6 cells x B reps.

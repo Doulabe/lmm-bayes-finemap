@@ -28,6 +28,14 @@ LT <- c(T0.75_same = "$t=0.75$", T1_same = "Candidate-only background", T1_path 
 stopifnot(all(table(T1$method[T1$method %in% names(LT)], T1$sigma_g2[T1$method %in% names(LT)]) == 100))
 body2 <- vapply(names(LT), function(m) sprintf("%s & %s & %s \\\\", LT[[m]], row4(T1[T1$method == m & T1$sigma_g2 == 0, ]), row4(T1[T1$method == m & T1$sigma_g2 == 0.5, ])), "")
 wr(c(HEAD8, body, "\\midrule", body2, "\\bottomrule", "\\end{tabular}"), "tab_sens_semisynth.tex")
+## ---- 1b. exclusion rule and stopping convention (factorial table of the main text), paired on the same replicates
+cat("\nexclusion rule x stopping convention: mean F1 and paired contrasts\n")
+for (sg in c(0, 0.5)) { b <- A[A$method == "NB_BF" & A$sigma_g2 == sg, ]; g <- function(D, m) { d <- D[D$method == m & D$sigma_g2 == sg, ]; d$f1[match(b$key, d$key)] }
+  F <- cbind(t1_own = g(T1, "T1_path"), t1_common = g(T1, "T1_same"), nb_own = g(A, "NB_BF_path"), nb_common = b$f1); stopifnot(!anyNA(F))
+  cat(sprintf("  sg %.1f  cells:", sg), paste(sprintf("%s %s", colnames(F), apply(F, 2, function(x) sprintf("%.3f+-%.3f", mean(x), se(x)))), collapse = "  "), "\n")
+  ct <- list("common - own, minimal exclusion" = F[, 2] - F[, 1], "common - own, neighbourhood exclusion" = F[, 4] - F[, 3],
+             "neighbourhood - minimal, own kernel" = F[, 3] - F[, 1], "interaction" = F[, 4] - F[, 3] - F[, 2] + F[, 1])
+  for (n in names(ct)) cat(sprintf("           %-38s %+.3f +- %.3f\n", n, mean(ct[[n]]), se(ct[[n]]))) }
 cat("\n1000G sensitivity, paired F1 difference primary minus arm\n")
 for (sg in c(0, 0.5)) for (m in setdiff(names(LS), "NB_BF")) { b <- A[A$method == "NB_BF" & A$sigma_g2 == sg, ]; d <- A[A$method == m & A$sigma_g2 == sg, ]; d <- d[match(b$key, d$key), ]
   cat(sprintf("  sg %.1f  %-14s %+.3f +- %.3f   same K: %.2f\n", sg, m, mean(b$f1 - d$f1), se(b$f1 - d$f1), mean(b$K_hat == d$K_hat))) }
@@ -96,6 +104,7 @@ wr(c(H, "\\multicolumn{9}{l}{\\emph{Controlled design, 16 cells}} \\\\", b1, "\\
 ## ---- 6. runtime of the proposed procedure
 nba <- read.csv(file.path(RT, "59_controlled_nbhd/nbhd_raw.csv")); nba <- nba[nba$method == "NB_BF", ]
 cat("\nmedian elapsed seconds of the selection path (eigendecomposition excluded), by cell\n"); print(aggregate(elapsed ~ cell, nba, median))
+cat("pooled over the two regimes (runtime table):", paste(sapply(c("n1000", "n3000"), function(k) sprintf("%s %.0f s", k, median(nba$elapsed[grepl(paste0("^", k, "_"), nba$cell)]))), collapse = ", "), "\n")
 
 ## ---- 7. same-block correlated causal variants
 CF <- file.path(RT, "64_corr_causals_nbhd/corr_nbhd_raw.csv")
@@ -114,7 +123,8 @@ BC <- file.path(RT, "59_controlled_nbhd/tables_by_cell.csv")
 if (file.exists(BC)) { cellm <- read.csv(BC); cat("\ncells per method in tables_by_cell.csv\n"); print(table(cellm$method, cellm$sg))
   if (any(grepl("n3000", cellm$cell))) {
   LAB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background", FK_refit = "Fixed kernel, MLMM", FK_excl = "Fixed kernel, candidate excluded",
-           OLS_eBIC = "Least squares, eBIC", SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$", LMM_scan = "LMM scan")
+           OLS_eBIC = "Least squares, eBIC",
+           SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$", LMM_scan = "LMM scan")
   pl <- function(d, v) c(mean(d[[paste0(v, ".m")]]), sqrt(sum(d[[paste0(v, ".s")]]^2)) / nrow(d))
   rowp <- function(a, sg) { d <- cellm[cellm$method == a & cellm$sg == sg, ]; stopifnot(nrow(d) == 8); d7 <- d[!grepl("n3000", d$cell), ]; f <- pl(d, "f1"); f7 <- pl(d7, "f1")
     sprintf("%s & $%.3f\\pm%.3f$ & $%.3f$ & $%.3f$ & $%.2f$ & $%.3f\\pm%.3f$ \\\\", LAB[[a]], f[1], f[2], pl(d, "precision")[1], pl(d, "recall")[1], pl(d, "K_hat")[1], f7[1], f7[2]) }
@@ -125,7 +135,8 @@ if (file.exists(BC)) { cellm <- read.csv(BC); cat("\ncells per method in tables_
   LAB <- c(LAB[c("NB_BF", "SuSiE_cs_top")], BayesB = "BayesB", BayesR = "BayesR")
   wr(c(HP, blk(0, "Homogeneous noise, $\\sigma_g^2=0$"), "\\midrule", blk(0.5, "Polygenic background, $\\sigma_g^2=0.5$"), "\\bottomrule", "\\end{tabular}"), "tab_mcmc_controlled.tex")
   LA <- c(NB_BF = "\\textsc{CBF-LMM}", NB_SC = "\\textsc{CBF-LMM}, REML plug-in and score", CBF_LMM = "Candidate-only background", FK_refit = "Fixed kernel, MLMM",
-          FK_excl = "Fixed kernel, candidate excluded", OLS_eBIC = "Least squares, eBIC", SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$",
+          FK_excl = "Fixed kernel, candidate excluded", OLS_eBIC = "Least squares, eBIC",
+          SuSiE_cs_top = "SuSiE, credible-set lead", SuSiE_pip99 = "SuSiE, PIP $>0.99$",
           LMM_scan = "LMM scan", BayesB = "BayesB", BayesR = "BayesR")
   CL <- c(n0500 = "$n=500$", n1000 = "Ref.", n3000 = "$n=3000$", rho0.80 = "$\\rho=0.80$", rho0.98 = "$\\rho=0.98$", sigweak = "Weak", sigstrong = "Strong", m10000 = "$m=10^4$")
   cb <- function(sg, head) c(sprintf("\\multicolumn{9}{l}{\\textit{%s}} \\\\", head), vapply(names(LA), function(a) sprintf("%s & %s \\\\", LA[[a]], paste(vapply(names(CL), function(cc) {

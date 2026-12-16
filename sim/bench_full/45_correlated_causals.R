@@ -1,8 +1,8 @@
 # ==============================================================================
 # 45_correlated_causals.R
-# Same-block correlated-causal stress test (reviewer request): K*=3 causal
+# Same-block correlated-causal stress test: K*=3 causal
 # variants inside ONE AR(1) block (positions 1, 3, 5 of block 1), so pairwise
-# causal-causal |r| = rho^2 and rho^4. Anchor-like design otherwise.
+# causal-causal |r| = rho^2 and rho^4. Reference design otherwise.
 # Exact CBF engine + external comparators; exact-identity metrics.
 # Output: results/bench_full_exact/45_correlated_causals/
 # Usage:  Rscript sim/bench_full/45_correlated_causals.R [--cores 5] [--B 100]

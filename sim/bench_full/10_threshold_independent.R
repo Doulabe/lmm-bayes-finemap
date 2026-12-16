@@ -6,11 +6,11 @@
 #   * PR-AUC: precision-recall area under curve from full per-SNP ranking
 #   * Brier score: calibration of posterior-probability-based methods
 #
-# Re-runs each method at the anchor cell + axis-variation cells, B=100 reps,
+# Re-runs each method at the reference cell + axis-variation cells, B=100 reps,
 # extracting per-SNP scores for ALL m candidates (not just selected).
 #
 # Output: results/bench_full/10_threshold_indep/<cell>_b<rep>.rds
-# Each RDS stores: per-SNP scores for {MS_L step-1 q^Bayes, JS_L step-1 q^Bayes,
+# Each RDS stores: per-SNP scores for {first-step conditional score (keys MS_L and JS_L),
 #   SuSiE PIPs, BSLMM PIPs, BayesR PIPs, fastlmm |Z|}, plus truth indices.
 #
 # Usage:
@@ -253,11 +253,11 @@ run_cell_threshold_indep <- function(n, m, rho, K_true, beta_true, sigma_g2,
   invisible(NULL)
 }
 
-# -- Cell list: anchor + 4 axis variations × 2 sg = 10 cells × B=100 = 1000 ---
+# -- Cell list: reference + 4 axis variations × 2 sg = 10 cells × B=100 = 1000 ---
 
 build_cells <- function() {
   cells <- list()
-  # Anchor: n=1000, m=5000, rho=0.95, signal=medium
+  # Reference: n=1000, m=5000, rho=0.95, signal=medium
   for (sg in c(0, 0.5))
     cells[[length(cells)+1L]] <- list(
       tag = sprintf("anchor_sg%.1f", sg),

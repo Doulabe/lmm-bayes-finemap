@@ -4,9 +4,12 @@ base <- "results/bench_full_exact"
 out  <- file.path(base, "69_geuvadis_tables"); dir.create(out, showWarnings = FALSE)
 A <- fread(file.path(base, "67_geuvadis_structured/geuvadis_structured_raw.csv"))
 D <- fread(file.path(base, "68_geuvadis_dose/geuvadis_dose_raw.csv"))
+## SuSiE-inf on the same replicates (108_geuvadis_dose_susieinf.R)
+I <- fread(file.path(base, "69_geuvadis_dose_susieinf/geuvadis_dose_susieinf_raw.csv"))[, .(method = "SuSiE_inf", K_hat, precision, recall, f1, locus, regime, rep)]
+A <- rbind(A, I[regime == "none"], fill = TRUE); D <- rbind(D, I[regime != "none"], fill = TRUE)
 se <- function(x) sd(x) / sqrt(length(x))
 lab <- c(NB_BF = "CBF-LMM", SuSiE_cs_top = "SuSiE", SuSiE_adj_cs_top = "SuSiE, population adjusted",
-         SuSiE_white_cs_top = "SuSiE after LMM whitening", OLS_eBIC = "Least squares, eBIC",
+         SuSiE_white_cs_top = "SuSiE after LMM whitening", SuSiE_inf = "SuSiE-inf", OLS_eBIC = "Least squares, eBIC",
          OLS_adj = "Least squares, eBIC, population adjusted", FK_other = "Fixed kernel from the other windows",
          FK_refit = "Fixed kernel, MLMM", T1_BF = "Candidate-only background",
          SuSiE_pip99 = "SuSiE, PIP $>0.99$")
@@ -45,7 +48,7 @@ for (m in ord) L <- c(L, paste0(lab[m], " & ", paste(sapply(rgA, function(r) { x
   paste0(f2(x$K), " & ", f3(x$f1), " (", f3(x$f1se), ")") }), collapse = " & "), " \\\\"))
 L <- c(L, "\\bottomrule", "\\end{tabular}"); writeLines(L, file.path(out, "tab_geuvadis_structured.tex"))
 ## LaTeX 2: dose-response
-rgD <- c("sg0.05", "sg0.10", "sg0.25", "sg0.50"); ordD <- c("NB_BF", "SuSiE_cs_top", "SuSiE_white_cs_top", "OLS_eBIC", "FK_refit", "T1_BF")
+rgD <- c("sg0.05", "sg0.10", "sg0.25", "sg0.50"); ordD <- c("NB_BF", "SuSiE_cs_top", "SuSiE_white_cs_top", "SuSiE_inf", "OLS_eBIC", "FK_refit", "T1_BF")
 L <- c("\\begin{tabular}{l cc cc cc cc}", "\\toprule",
        " & \\multicolumn{2}{c}{$\\sigma_g^2=0.05$} & \\multicolumn{2}{c}{$\\sigma_g^2=0.10$} & \\multicolumn{2}{c}{$\\sigma_g^2=0.25$} & \\multicolumn{2}{c}{$\\sigma_g^2=0.50$} \\\\",
        "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
@@ -53,7 +56,7 @@ L <- c("\\begin{tabular}{l cc cc cc cc}", "\\toprule",
 for (m in ordD) L <- c(L, paste0(lab[m], " & ", paste(sapply(rgD, function(r) { x <- SD[method == m & regime == r]
   paste0(f2(x$K), " & ", f3(x$f1), " (", f3(x$f1se), ")") }), collapse = " & "), " \\\\"))
 L <- c(L, "\\midrule", "\\multicolumn{9}{l}{Paired F1 difference, CBF-LMM minus comparator} \\\\")
-for (m in c("SuSiE_cs_top", "SuSiE_white_cs_top", "OLS_eBIC")) L <- c(L, paste0(lab[m], " & ", paste(sapply(rgD, function(r) { x <- PD[method == m & regime == r]
+for (m in c("SuSiE_cs_top", "SuSiE_white_cs_top", "SuSiE_inf", "OLS_eBIC")) L <- c(L, paste0(lab[m], " & ", paste(sapply(rgD, function(r) { x <- PD[method == m & regime == r]
   paste0("\\multicolumn{2}{c}{$", ifelse(x$d >= 0, "+", "-"), f3(abs(x$d)), "$ (", f3(x$dse), ")}") }), collapse = " & "), " \\\\"))
 L <- c(L, "\\bottomrule", "\\end{tabular}"); writeLines(L, file.path(out, "tab_geuvadis_dose.tex"))
 cat("== paired structured ==\n"); print(PA[order(regime, method)], digits = 3)

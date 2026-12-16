@@ -2,7 +2,7 @@
 # 59_fixed_kernel_baselines.R
 #
 # Stepwise mixed-model baselines that CBF-LMM had not been compared with, on
-# the datasets of the score ablation (47_exact_score_ablation.R): the anchor
+# the datasets of the score ablation (40_score_ablation_exact.R): the reference
 # cell (n = 1000, m = 5000, rho = 0.95) and the rho = 0.98 cell, sigma_g2 in
 # {0, 0.5}, 100 replicates each, SAME seeds, so every arm is paired with the
 # exact CBF-LMM fit of the campaign and with the Score-LMM arm.
@@ -30,7 +30,7 @@
 #             conditional cis-eQTL analysis, QTLtools).
 #
 # Read from disk (not recomputed): CBF-LMM exact (results/bench_full_exact/
-# 01_scaling_n and 02_scaling_rho, method MS_L_eBIC) and Score-LMM
+# 01_scaling_n and 02_scaling_rho, stored key MS_L_eBIC) and Score-LMM
 # (results/bench_full_exact/40_score_ablation).
 #
 # Output: results/bench_full_exact/47_fixed_kernel_baselines/<cell>_sg<sg>_b<b>.rds

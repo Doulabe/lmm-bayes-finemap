@@ -193,7 +193,7 @@ lmm_bf_marginalised_k_batched <- function(y, X_cand, F_k, R_eig,
 #'              + 0.5 (n-1) (log RSS0_joint - log RSS1_joint_j)
 #'
 #' At k_sel = 0, A is empty and the formula reduces algebraically to
-#' the marginal Bayes factor (MS_L) — by construction, since the joint
+#' the marginal Bayes factor — by construction, since the joint
 #' slab on a 1-dim coefficient is the same as the marginal slab.
 joint_bf_exact_k_batched <- function(UtX_cand, UtX_S, Uty_c,
                                        s, delta, tau2 = 1.0,

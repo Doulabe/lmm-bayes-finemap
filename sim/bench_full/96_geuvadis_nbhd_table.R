@@ -1,8 +1,8 @@
-TD <- Sys.getenv("CBF_TABLE_DIR", "results/tables"); dir.create(TD, recursive = TRUE, showWarnings = FALSE)
 # 96_geuvadis_nbhd_table.R  --  GEUVADIS table of the leave-neighbourhood-out manuscript.
 # cell = K_hat (largest r^2 between a selected variant and the published lead);
 # "=" marks a selected set identical to that of CBF-LMM at t = 0.25.
 # SuSiE column: number of 95% credible sets (size of the set holding the lead or an r^2 >= 0.8 proxy).
+TD <- Sys.getenv("CBF_TABLE_DIR", "results/tables"); dir.create(TD, recursive = TRUE, showWarnings = FALSE)
 SFX <- if (Sys.getenv("CBF_GEU_PHENO", "raw") == "adjusted") "_adj" else ""
 d <- read.csv(sprintf("results/bench_full_exact/60_geuvadis_nbhd%s/geuvadis_nbhd_summary.csv", SFX))
 cs <- read.csv(sprintf("results/bench_full/26_geuvadis/susie_cs_summary%s.csv", SFX))

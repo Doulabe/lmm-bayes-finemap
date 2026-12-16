@@ -14,16 +14,15 @@
 ### Core (always required)
 
 ```r
-install.packages(c("statmod", "Matrix"))
+install.packages("statmod")
 ```
 
 - `statmod` — Gauss–Legendre quadrature nodes/weights.
-- `Matrix` — sparse-matrix utilities used by the eigendecomposition path.
 
 ### Tables and figures
 
 ```r
-install.packages(c("dplyr", "tidyr", "ggplot2", "scales"))
+install.packages(c("dplyr", "data.table", "ggplot2"))
 ```
 
 ### External comparator methods (benchmark)
@@ -75,12 +74,10 @@ runtime $\sim 5$ minutes on a single CPU core.
 
 ## Reproducing the manuscript benchmark
 
-See [`README.md`](README.md) section *Reproducing the benchmark*.
-Total compute: $\sim 400$ CPU-hours for the $B = 100$ replicates on
-$18$ axis cells, executed in $\sim 2$ wall-clock days on a 20-core
-host with the BLAS thread settings above.
+See [`REPRODUCE.md`](REPRODUCE.md), which gives the command of every table
+and figure.
 
-For a quick demo (single anchor cell, $B = 10$ replicates), use:
+For a quick demo (reference cell, $B = 10$ replicates), use:
 
 ```bash
 Rscript sim/bench_full/01_scaling_n.R --n 1000 --sg 0 --B 10
@@ -93,7 +90,6 @@ Output goes to `results/bench_full/01_scaling_n/`.
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Rscript` jobs hang at ~0% CPU | Accelerate BLAS thread contention | Set `OMP_NUM_THREADS=1` etc. (see above) |
-| Silent failures, `K_hat = 0` everywhere | `requireNamespace("rrBLUP")` race in workers | Pre-load `rrBLUP` in parent process before `mclapply` (already done in `08b_*.R` and `15_*.R`) |
+| Silent failures, `K_hat = 0` everywhere | `requireNamespace("rrBLUP")` race in workers | Pre-load `rrBLUP` in parent process before `mclapply` (already done in `08b_fix_fastlmm_failures.R`) |
 | `eigen()` errors at large $n$ | Insufficient RAM | Reduce `K_max` or use a machine with more RAM |
 | `parse error` in `label_parsed` | Old ggplot2 (<3.4) | Update: `install.packages("ggplot2")` |
-| Missing `BGLR::data(mice)` | BGLR version too old | Install latest CRAN: `install.packages("BGLR")` |

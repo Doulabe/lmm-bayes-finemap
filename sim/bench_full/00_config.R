@@ -3,14 +3,16 @@
 # Common configuration, data generators, method runners, and metric helpers
 # for the full benchmark suite.
 #
-# All scripts (01-05) source this file. Anchor configuration:
-#   - K_true = 5, beta = (0.8, 0.4, 0.4, 0.2, 0.2)  -- 1 strong + 2 mod + 2 weak
-#   - n_anchor = 1000, m_anchor = 5000, rho_anchor = 0.95
+# Every experiment script sources this file. Reference configuration (object ANCHOR):
+#   - K_true = 5, beta = (0.8, 0.4, 0.4, 0.2, 0.2)
+#   - n = 1000, m = 5000, rho = 0.95
 #   - sigma_g2 in {0, 0.5}, two polygenic regimes
-#   - K_max = 10, theta = 0.99 (JP99), N_delta = 15
-#   - JS_L/MS_L are run under both eBIC AND JP99 stopping
-#     -> 8 method labels in total
-#   - B  replicates per cell
+#   - K_max = 10, 15 quadrature nodes
+#   - B replicates per cell
+# The stored payloads of the comparator campaign (01_ to 04_) keep the method keys
+# of the first version of the code. MS_L_eBIC is the stepwise mixed model with
+# eBIC stopping, replaced by the candidate-only background in 30_exact_rerun.R.
+# The keys JS_L_* and *_JP99 are earlier variants that no table reports.
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -34,7 +36,7 @@ suppressPackageStartupMessages({
 
 
 # ------------------------------------------------------------------------------
-# Anchor configuration
+# Reference configuration
 # ------------------------------------------------------------------------------
 ANCHOR <- list(
   n         = 1000L,
@@ -103,9 +105,8 @@ gen_dataset <- function(n, m, rho, K_true, beta_true,
 #     "fastlmm", "REML_stepwise")
 # Note: "BL" = Bayesian Lasso via BGLR::BGLR with model="BL"; uses |beta_hat|
 # as score, top-K selection (no PIP since prior is continuous double-exponential).
-# Backward-compatible aliases:
-#   "JS_L" -> "JS_L_JP99"  (the legacy posterior-threshold variant, but at 0.99)
-#   "MS_L" -> "MS_L_JP99"
+# The manuscript uses MS_L_eBIC (see the header), SuSiE, BSLMM (reported as BayesB),
+# BayesR and fastlmm (reported as LMM scan).
 # ------------------------------------------------------------------------------
 run_methods <- function(d, methods,
                           K_max = 10L, theta = 0.99, N_delta = 15L,

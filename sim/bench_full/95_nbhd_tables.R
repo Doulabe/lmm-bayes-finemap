@@ -11,7 +11,8 @@
 RT <- "results/bench_full_exact"; OUT <- Sys.getenv("CBF_TABLE_DIR", "results/tables"); dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 LAB <- c(NB_BF = "\\textsc{CBF-LMM}", CBF_LMM = "Candidate-only background",
          FK_refit = "Fixed kernel, MLMM", FK_excl = "Fixed kernel, candidate excluded",
-         OLS_eBIC = "Least squares, eBIC", SuSiE_cs_top = "SuSiE, credible-set lead",
+         OLS_eBIC = "Least squares, eBIC",
+         SuSiE_cs_top = "SuSiE, credible-set lead",
          SuSiE_pip99 = "SuSiE, PIP $>0.99$", BayesB = "BayesB", BayesR = "BayesR", LMM_scan = "LMM scan")
 MAIN <- setdiff(names(LAB), c("BayesB", "BayesR")); APPX <- c("NB_BF", "SuSiE_cs_top", "BayesB", "BayesR")   # MCMC comparators go to the appendix
 KEEP <- c("cell", "sg", "rep", "method", "K_hat", "precision", "recall", "f1")

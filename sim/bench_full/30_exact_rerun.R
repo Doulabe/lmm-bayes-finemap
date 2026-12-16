@@ -12,7 +12,7 @@
 # The datasets are reconstructed with the ORIGINAL per-axis seed formulas, so
 # every comparator row (SuSiE, BSLMM, BayesR, FaST-LMM, ...) stored in the
 # original payloads remains valid: this script clones each payload, replaces
-# the MS_L_eBIC entry by the exact fit (the shared-kernel fit is kept under
+# the entry stored under the key MS_L_eBIC by the exact fit (the shared-kernel fit is kept under
 # MS_L_eBIC_sharedGk), recomputes the metrics table, and writes to
 # results/bench_full_exact/<axis>/<same filename>. Originals are not touched.
 #
@@ -120,7 +120,7 @@ one_file <- function(axis, file) {
   "done"
 }
 
-# ── ordering: anchor-sized cells first, n=3000 last ──────────────────────────
+# ── ordering: cells of the reference size first, n=3000 last ──────────────────────────
 prio <- function(axis, file) {
   n_val <- if (axis == "01_scaling_n")
              as.integer(sub("^n([0-9]+)_.*", "\\1", file)) else ANCHOR$n

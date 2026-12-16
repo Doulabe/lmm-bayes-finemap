@@ -3,7 +3,6 @@
 # BayesR at the long budget (10,000/2,000) for the secondary benchmarks:
 #   C. semisynthetic matching benchmark  (42, 800 replicates, in-place)
 #   D. correlated-causal stress test     (45, 400 replicates, in-place)
-#   E. PIP-threshold sensitivity         (43, 200 replicates, in-place)
 # Same in-place atomic-update pattern as 50; short-chain results preserved
 # under *_2k names. Idempotent.
 # Usage: Rscript sim/bench_full/51_bayesr_long_secondary.R [--cores 5]
@@ -167,42 +166,7 @@ one_45 <- function(f) {
   "done"
 }
 
-## ── E. PIP thresholds (43) ───────────────────────────────────────────────────
-DIR43 <- "results/bench_full_exact/43_pip_thresholds"
-THRESH <- c(0.5, 0.9, 0.99)
-metrics_at <- function(pip, thr, truth) {
-  sel <- which(pip > thr)
-  tp <- length(intersect(sel, truth)); K <- length(sel)
-  pr <- if (K > 0) tp / K else 0
-  rc <- tp / length(truth)
-  f1 <- if (pr + rc > 0) 2 * pr * rc / (pr + rc) else 0
-  data.frame(threshold = thr, K_hat = K, precision = pr, recall = rc, f1 = f1)
-}
-fs43 <- list.files(DIR43, pattern = "^sg.*_b[0-9]+\\.rds$")
-one_43 <- function(f) {
-  fn <- file.path(DIR43, f)
-  res <- read_retry(fn)
-  if ("BayesR_2k" %in% res$method) return("cached")
-  sg <- as.numeric(sub("^sg([0-9.]+)_b.*$", "\\1", f))
-  b  <- as.integer(sub(".*_b([0-9]+)\\.rds$", "\\1", f))
-  pc <- ANCHOR
-  seed <- 20260101L + 100L * b + as.integer(round(10 * sg))
-  d <- gen_dataset(n = pc$n, m = pc$m, rho = pc$rho,
-                   K_true = pc$K_true, beta_true = pc$beta,
-                   sigma_g2 = sg, seed = seed)
-  pip <- bayesr_long(d$y, d$X, seed + 23L)
-  new_rows <- do.call(rbind, lapply(THRESH, function(th) {
-    r <- metrics_at(pip, th, d$truth); r$method <- "BayesR"; r }))
-  new_rows$sigma_g2 <- sg; new_rows$rep <- b
-  old <- res[res$method == "BayesR", ]
-  old$method <- "BayesR_2k"
-  res <- rbind(res[res$method != "BayesR", ],
-               new_rows[, names(res)], old)
-  atomic_save(res, fn)
-  "done"
-}
-
-## ── run all three, checkpointed ─────────────────────────────────────────────
+## ── run both, checkpointed ─────────────────────────────────────────────
 run_block <- function(fs, fun, label) {
   if (LIMIT > 0L) fs <- head(fs, LIMIT)
   message(sprintf("51/%s: %d payloads on %d cores", label, length(fs), N_CORES))
@@ -213,5 +177,4 @@ run_block <- function(fs, fun, label) {
 }
 run_block(fs42, one_42, "semisynth")
 run_block(fs45, one_45, "correlated")
-run_block(fs43, one_43, "thresholds")
 message("done 51.")

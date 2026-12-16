@@ -9,7 +9,7 @@
 #   y = PEER-normalized gene expression (GD462 resk10), standardized
 #   X = phase-3 genotype dosages (0/1/2), biallelic SNPs, MAF >= 0.05
 #   ground truth = the official GEUVADIS EUR373 best cis-eQTL (by position)
-# Methods (paper settings): CBF-LMM (= MS_L_eBIC, marginalized delta + eBIC),
+# Methods (paper settings): CBF-LMM (stored key MS_L_eBIC, marginalized delta + eBIC),
 # SuSiE (PIP > 0.99), BSLMM (PIP > 0.5), BayesR (PIP > 0.99),
 # FaST-LMM (Bonferroni 0.05).
 #

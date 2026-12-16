@@ -1,19 +1,13 @@
 # ==============================================================================
 # 44_mcmc_stability.R
-# MCMC convergence control for the two sampling comparators (reviewer request):
+# MCMC convergence control for the two sampling comparators:
 # BayesB (BGLR) and BayesR (hibayes) at the benchmark settings
 # (2,000 iterations / 400 burn-in) versus a long run (10,000 / 2,000),
-# paired on the same anchor datasets. Reports per-replicate agreement of the
+# paired on the same datasets of the reference configuration. Reports per-replicate agreement of the
 # PIP vector (correlation), the Top-K* set, and the thresholded selection.
 # Output: results/bench_full_exact/44_mcmc_stability/
 # Usage:  Rscript sim/bench_full/44_mcmc_stability.R [--cores 5] [--B 50]
 # ==============================================================================
-
-# --- reviewer-reserve guard: create sim/bench_full/SKIP_44 to defer this run ---
-if (file.exists("sim/bench_full/SKIP_44")) {
-  message("44_mcmc_stability deferred (reviewer reserve); remove sim/bench_full/SKIP_44 to run.")
-  quit(save = "no")
-}
 
 Sys.setenv(OMP_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1",
            VECLIB_MAXIMUM_THREADS = "1", MKL_NUM_THREADS = "1")

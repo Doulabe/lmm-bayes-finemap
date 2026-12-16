@@ -72,7 +72,9 @@ sim/
 ## Experiments
 
 All scripts are run from the repository root and write to
-`results/bench_full_exact/` (not tracked).
+`results/bench_full_exact/` (not tracked). [`REPRODUCE.md`](REPRODUCE.md) gives,
+for every table and figure of the manuscript, the command that writes it and
+the runs it depends on.
 
 | Script (`sim/bench_full/`) | Content |
 |---|---|
@@ -82,13 +84,18 @@ All scripts are run from the repository root and write to
 | `100_semisynth_t1_same.R` | stopping-rule ablation of the candidate-only background |
 | `102_geuvadis_structured.R` | GEUVADIS windows (Europeans and Yoruba pooled) without background and with a regional background; the script also runs two other background regimes that the manuscript does not use |
 | `103_geuvadis_dose.R` | strength of the regional background, paired across values |
+| `108_geuvadis_dose_susieinf.R`, `108_run_susieinf.py` | SuSiE-inf on the replicates of `102_` and `103_` |
+| `109_geuvadis_priors.R`, `109_run_susieinf_priors.py` | per-variant prior inclusion probabilities on the same replicates |
 | `97_nbhd_tau_gamma.R` | slab variance and eBIC penalty on the reference cell |
 | `98_corr_causals_nbhd.R` | causal variants sharing an LD block |
 | `91_geuvadis_nbhd.R`, `96_geuvadis_nbhd_table.R` | GEUVADIS cis-eQTL application |
+| `107_geuvadis_delta.R` | REML variance ratios at the eight loci |
+| `110_geuvadis_tss_prior.R`, `111_geuvadis_tss_table.R` | application with a prior based on the distance to the TSS |
 | `88_nbhd_validation.R` | validation of the low-rank kernel updates against brute force |
 | `59_`, `59b_`, `59c_fixed_kernel_*.R` | fixed-kernel and least-squares comparators |
 | `68_susie_decision_rules.R` | SuSiE read by credible-set lead and by PIP thresholds |
-| `95_nbhd_tables.R`, `99_nbhd_tables_extra.R`, `104_geuvadis_tables.R`, `106_mcmc_stability_table.R` | tables, written to `results/tables` or to `$CBF_TABLE_DIR` |
+| `95_nbhd_tables.R`, `99_nbhd_tables_extra.R`, `106_mcmc_stability_table.R` | tables, written to `results/tables` or to `$CBF_TABLE_DIR` |
+| `104_geuvadis_tables.R`, `112_geuvadis_priors_table.R` | tables of the GEUVADIS design, written next to their inputs |
 | `105_nbhd_figures.R` | dose-response figure of the GEUVADIS design, written to `results/figures` |
 
 The comparators that are not rerun by the scripts above are read from stored
@@ -96,11 +103,12 @@ results of the following scripts, on the same replicates.
 
 | Script | Stored results |
 |---|---|
-| `01_`–`04_*.R`, `08_`, `08b_`, `99_aggregate.R` | controlled design: SuSiE, BayesB, BayesR and the LMM scan |
-| `30_exact_rerun.R`, `30b_`, `36_make_exact_tables.R`, `40_score_ablation_exact.R` | controlled design: candidate-only background, runtime |
+| `01_`–`04_*.R`, `08_`, `08b_` | controlled design: SuSiE, BayesB, BayesR and the LMM scan |
+| `30_exact_rerun.R`, `36_make_exact_tables.R`, `40_score_ablation_exact.R` | controlled design: candidate-only background, runtime |
 | `10_`, `10b_`, `19_`, `32_topk_exact.R` | fixed-size ranking of the comparators |
-| `42_semisynth_matching.R`, `matching_lib.R`, `43_pip_thresholds.R`, `45_correlated_causals.R`, `48_make_reviewer_tables.R` | 1000 Genomes panels and correlated causals: candidate-only background and external comparators |
-| `44_mcmc_stability.R`, `50_`–`52_bayesr_long_*.R`, `driver_bayesr2.sh` | BayesR at the long chain length, MCMC stability |
+| `42_semisynth_matching.R`, `matching_lib.R`, `45_correlated_causals.R` | 1000 Genomes panels and correlated causals: candidate-only background and external comparators |
+| `80_semisynth_design_choices.R` | 1000 Genomes panels: fixed-kernel arms, least squares and SuSiE decision rules |
+| `44_mcmc_stability.R`, `50_bayesr_long_controlled.R`, `51_bayesr_long_secondary.R`, `driver_bayesr2.sh` | BayesR at the long chain length, MCMC stability |
 | `26_geuvadis_eqtl.R`, `26b_`, `34_geuvadis_exact.R`, `geuvadis_pos2rs.csv` | GEUVADIS data preparation, SuSiE credible sets, candidate-only background |
 
 ## Data
@@ -128,12 +136,15 @@ No data are redistributed. All inputs are public.
 
 R >= 4.0 with the CRAN packages listed in [`INSTALL.md`](INSTALL.md)
 (`susieR`, `rrBLUP`, `BGLR`, `hibayes`, `data.table` for the comparators and
-tables). The method itself needs base R only.
+tables). The method itself needs `statmod` only.
 
 The results of the manuscript were obtained with R 4.4.3 and `susieR` 0.14.2,
 `rrBLUP` 4.6.3, `BGLR` 1.1.4 and `hibayes` 3.1.0. SuSiE after LMM whitening
 is run by `103_geuvadis_dose.R`, which whitens the outcome and the genotypes
 by the kernel of the seven other windows before calling `susieR::susie`.
+SuSiE-inf is run with the Python code of
+<https://github.com/FinucaneLab/fine-mapping-inf> (release v1.2, SuSiE-inf
+v1.4), as described in [`REPRODUCE.md`](REPRODUCE.md).
 
 ## Citation
 

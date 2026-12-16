@@ -5,7 +5,7 @@
 # steps (no stopping), and the K* selected indices are the top-K* ranking.
 # Datasets are rebuilt with the original seed formulas of
 # 10_threshold_independent.R (offsets 0/1/2) and 19_threshold_full_grid.R
-# (offsets 10/20/30/40/50). Payloads are cloned with the MS_L_eBIC entry
+# (offsets 10/20/30/40/50). Payloads are cloned with the entry of key MS_L_eBIC
 # replaced (old kept as MS_L_eBIC_sharedGk).
 # Output: results/bench_full_exact/topk/<same filenames>
 # Usage:  Rscript sim/bench_full/32_topk_exact.R [--cores 5]

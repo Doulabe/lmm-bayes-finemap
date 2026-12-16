@@ -68,7 +68,7 @@ dir.create(OUT_DIR, recursive = TRUE, showWarnings = FALSE)
 # --- Build the 10 NEW cells (the 6 already-done are reused as-is) ----------
 build_extra_cells <- function() {
   cells <- list()
-  # Axis 1 (n): n=500 only (anchor=n=1000 and n=3000 already in 10_threshold_indep/)
+  # Axis 1 (n): n=500 only (reference n=1000 and n=3000 already in 10_threshold_indep/)
   for (sg in c(0, 0.5))
     cells[[length(cells)+1L]] <- list(
       tag = sprintf("n500_sg%.1f", sg),
@@ -76,7 +76,7 @@ build_extra_cells <- function() {
       K_true = 5L, beta_true = c(0.8, 0.4, 0.4, 0.2, 0.2),
       sigma_g2 = sg, block_size = 10L,
       seed_offset = 10L)
-  # Axis 2 (rho): rho=0.80 only (anchor=0.95 and rho=0.98 already done)
+  # Axis 2 (rho): rho=0.80 only (reference 0.95 and rho=0.98 already done)
   for (sg in c(0, 0.5))
     cells[[length(cells)+1L]] <- list(
       tag = sprintf("rho080_sg%.1f", sg),
@@ -84,7 +84,7 @@ build_extra_cells <- function() {
       K_true = 5L, beta_true = c(0.8, 0.4, 0.4, 0.2, 0.2),
       sigma_g2 = sg, block_size = 10L,
       seed_offset = 20L)
-  # Axis 3 (signal): weak (0.4) and strong (1.6), anchor=med (0.8) already done
+  # Axis 3 (signal): weak (0.4) and strong (1.6), reference medium (0.8) already done
   for (sg in c(0, 0.5)) {
     cells[[length(cells)+1L]] <- list(
       tag = sprintf("sigweak_sg%.1f", sg),
@@ -99,7 +99,7 @@ build_extra_cells <- function() {
       sigma_g2 = sg, block_size = 10L,
       seed_offset = 40L)
   }
-  # Axis 4 (m): m=10000 only (anchor=m=5000 already done)
+  # Axis 4 (m): m=10000 only (reference m=5000 already done)
   for (sg in c(0, 0.5))
     cells[[length(cells)+1L]] <- list(
       tag = sprintf("m10000_sg%.1f", sg),
@@ -193,7 +193,7 @@ boot_one <- function(x, R = 2000L) {
 }
 # Fairness fix: Top-K* recall is available for every method on all 16 cells.
 # PR-AUC and Brier require the proposed framework's per-SNP iterative q^cond,
-# which is only exposed on the 6-cell diagnostic subset (anchor, n3000, rho098).
+# which is only exposed on the 6-cell diagnostic subset (reference, n3000, rho098).
 # To avoid an apples-to-oranges pooled comparison (proposed PR-AUC over 6 cells
 # vs competitors over 16), we restrict PR-AUC and Brier to the cells where the
 # proposed framework has a non-NA value, for ALL methods.

@@ -256,9 +256,9 @@ augment_one <- function(rds_path, K_step = 6L) {
   payload$metrics$MS_L_eBIC$pr_auc       <- pr_auc(q_iter, d$truth)
   payload$metrics$MS_L_eBIC$brier        <- brier_score(q_iter, d$truth)
   payload$metrics$MS_L_eBIC$ece          <- ece(q_iter, d$truth)
-  # JS_L coincides with MS_L at k=1; for k>=2 they diverge but the marginal
+  # the keys JS_L and MS_L coincide at k=1; for k>=2 they diverge but the marginal
   # variant captured here is the natural threshold-independent score.  We
-  # therefore mirror the MS_L per-SNP metrics for JS_L in this comparison;
+  # therefore mirror the per-SNP metrics of key MS_L for key JS_L in this comparison;
   # the stepwise refinement difference is captured in the main benchmark.
   payload$metrics$JS_L_eBIC$top_K_recall <- top_K_iter
   payload$metrics$JS_L_eBIC$pr_auc       <- payload$metrics$MS_L_eBIC$pr_auc

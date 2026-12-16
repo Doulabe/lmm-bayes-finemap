@@ -54,10 +54,13 @@ CBF_LMM_stepwise_nbhd <- function(y, X, thr = 0.25, top_c = 30L, tau2 = 0.04, K_
                                   stop = c("same", "path"), gamma = 1, n_nodes = 15L,
                                   prior = "half_cauchy", prior_params = list(scale = 1.0),
                                   delta_lo = 1e-4, delta_hi = 1e3, eig = NULL, min_keep = 50L,
-                                  force_direct = FALSE, force_K = NULL) {
+                                  force_direct = FALSE, force_K = NULL, prior_incl = NULL) {
+  # prior_incl: optional length-m vector of prior inclusion probabilities pi_j in (0, 1). The candidates of a step are
+  # ranked by log BF_jk + logit(pi_j), the log posterior odds of the two-model comparison; NULL is the uniform pi_j = 1/2.
   # force_K: run exactly force_K greedy steps without the stopping test (top-K ranking)
   if (!is.null(force_K)) K_max <- as.integer(force_K)
   delta_eval <- match.arg(delta_eval); rank_by <- match.arg(rank_by); stop <- match.arg(stop)
+  lpo <- if (is.null(prior_incl)) rep(0, ncol(X)) else { stopifnot(length(prior_incl) == ncol(X), all(prior_incl > 0 & prior_incl < 1)); qlogis(prior_incl) }
   n <- nrow(X); m <- ncol(X); pen_unit <- log(n) + 2 * gamma * log(m)
   if (is.null(eig)) eig <- eigen(tcrossprod(X), symmetric = TRUE)
   U <- eig$vectors; d_raw <- pmax(eig$values, 0); yt <- as.numeric(crossprod(U, y))
@@ -94,7 +97,7 @@ CBF_LMM_stepwise_nbhd <- function(y, X, thr = 0.25, top_c = 30L, tau2 = 0.04, K_
         q2[r] <- u^2 / (D * rss0 / (n - k)) }
       i0 <- which.max(lp0)
       lbf <- if (delta_eval == "marginal") lse(lp1 + lqw) - lse(lp0 + lqw) else lp1[i0] - lp0[i0]
-      sc <- if (rank_by == "bf") lbf else q2[i0]
+      sc <- if (rank_by == "bf") lbf + lpo[j] else q2[i0]
       if (is.finite(sc) && (is.null(best) || sc > best$sc)) best <- list(sc = sc, j = j, E = E, lbf = lbf, q2 = q2[i0], delta = dv[i0]) }
     if (is.null(best)) break
     S_prop <- c(S, best$j); Fp <- cbind(Fm, X[, best$j])

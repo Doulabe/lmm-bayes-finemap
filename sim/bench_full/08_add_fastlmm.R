@@ -198,5 +198,5 @@ if (sys.nframe() == 0L) {
     cat(sprintf("  %s\n", paste(names(tbl), tbl, sep = "=",
                                   collapse = ", ")))
   }
-  cat("\nDone. Re-run sim/bench_full/99_aggregate.R to refresh summaries.\n")
+  cat("\nDone.\n")
 }
