@@ -6,7 +6,7 @@
 # paired on the same datasets of the reference configuration. Reports per-replicate agreement of the
 # PIP vector (correlation), the Top-K* set, and the thresholded selection.
 # Output: results/bench_full_exact/44_mcmc_stability/
-# Usage:  Rscript sim/bench_full/44_mcmc_stability.R [--cores 5] [--B 50]
+# Usage:  Rscript sim/bench_full/44_mcmc_stability.R [--cores 5] [--B 10]
 # ==============================================================================
 
 Sys.setenv(OMP_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1",
@@ -24,7 +24,7 @@ arg_val <- function(flag, default) {
   if (!is.na(i) && i < length(args)) as.integer(args[i + 1L]) else default
 }
 N_CORES <- arg_val("--cores", 5L)
-B       <- arg_val("--B", 50L)
+B       <- arg_val("--B", 10L)
 REGIMES <- c(0, 0.5)
 
 bayesb_pip <- function(y, X, nIter, burnIn, seed) {

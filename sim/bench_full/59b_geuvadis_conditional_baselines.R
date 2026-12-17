@@ -1,9 +1,8 @@
 # ==============================================================================
 # 59b_geuvadis_conditional_baselines.R
 #
-# GEUVADIS cis-eQTL illustration: the conditional-analysis baselines that the
-# manuscript lacked, on the same eight genes, individuals (n = 358), cis-windows
-# and standardized inputs as 45_exact_geuvadis.R.
+# GEUVADIS cis-eQTL illustration: conditional-analysis baselines on the same eight genes, individuals (n = 358), cis-windows
+# and standardized inputs as 34_geuvadis_exact.R.
 #   OLS_perm   forward-backward stepwise conditional regression with a per-gene
 #              permutation threshold (the logic of the conditional pass of
 #              QTLtools, Delaneau et al. 2017): 1000 permutations of the

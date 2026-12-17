@@ -1,6 +1,6 @@
 # ==============================================================================
 # 91_geuvadis_nbhd.R
-# Leave-neighbourhood-out mixed-model selection (04_utils_lno_kernel.R) on the
+# Leave-neighbourhood-out mixed-model selection (R/CBF_LMM_nbhd.R) on the
 # eight GEUVADIS loci, inputs as in 59b_geuvadis_conditional_baselines.R, whose
 # stored selections are carried over. Primary thr = 0.25, top_c = 30, with
 # thr in {0.1, 0.5} and top_c = 100 as sensitivity.

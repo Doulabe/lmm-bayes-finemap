@@ -8,7 +8,7 @@
 # --sens : thresholds 0.10 / 0.50 for both, c_max = 100 and path stopping for NB_BF,
 #          first 50 replicates per panel and regime -> 58_semisynth_nbhd_sens/
 # Usage:  Rscript sim/bench_full/89_semisynth_nbhd.R [--cores 4] [--sens]
-# Panels: LOCUS_CHR1 / LOCUS_CHR6 environment variables.
+# Panels: LOCUS_CHR1 / LOCUS_CHR6 environment variables, else data/1000g/.
 # ==============================================================================
 Sys.setenv(OMP_NUM_THREADS = "1", OPENBLAS_NUM_THREADS = "1", VECLIB_MAXIMUM_THREADS = "1")
 suppressPackageStartupMessages(library(parallel))
@@ -19,7 +19,7 @@ fit_arm <- function(a, y, X, eig, K_max = 10L) CBF_LMM_stepwise_nbhd(y, X, thr =
 PRIMARY <- list(NB_BF = ARM(), NB_SC = ARM(de = "reml", rk = "score"))
 SENSARMS <- list(NB_BF_t0.10 = ARM(thr = 0.10), NB_BF_t0.50 = ARM(thr = 0.50), NB_BF_top100 = ARM(top_c = 100L), NB_BF_path = ARM(st = "path"),
                  NB_SC_t0.10 = ARM(thr = 0.10, de = "reml", rk = "score"), NB_SC_t0.50 = ARM(thr = 0.50, de = "reml", rk = "score"))
-LOCI <- list(chr1 = Sys.getenv("LOCUS_CHR1"), chr6 = Sys.getenv("LOCUS_CHR6")); stopifnot(all(file.exists(unlist(LOCI))))
+LOCI <- list(chr1 = Sys.getenv("LOCUS_CHR1", "data/1000g/locus_chr1_1000g.rds"), chr6 = Sys.getenv("LOCUS_CHR6", "data/1000g/locus_chr6_1000g.rds")); stopifnot(all(file.exists(unlist(LOCI))))
 BETA <- c(0.7, 0.5, 0.4); TAU <- 0.5
 args <- commandArgs(trailingOnly = TRUE); SENS <- "--sens" %in% args
 arg_val <- function(flag, default) { i <- match(flag, args); if (!is.na(i) && i < length(args)) as.integer(args[i + 1L]) else default }

@@ -1,10 +1,9 @@
 # ==============================================================================
 # 36_make_exact_tables.R
-# Regenerate the manuscript tables from the exact-K_jk rerun
-# (results/bench_full_exact/), in the exact formats of
-# CBF_LMM_restructured/tables/*.tex. Pooling and bootstrap conventions follow
-# 18_bootstrap_CI.R (all replicates of the four axis dirs pooled by sigma_g2;
-# replicate-level bootstrap, R=2000, seed 20260602).
+# Tables of the candidate-only background and of the external comparators from
+# results/bench_full_exact/. All replicates of the four axis directories are
+# pooled by sigma_g2, with a replicate-level bootstrap (R = 2000, seed 20260602).
+# The manuscript uses tab_primary_runtime.tex (comparator rows of Table S10).
 #
 # Verification: the same computation on the ORIGINAL tree must reproduce the
 # published CBF row (0.856/0.754 aggregate); printed as a check.
@@ -187,20 +186,7 @@ writeLines(c(
   "\\bottomrule", "\\end{tabular}"),
   file.path(OUT, "tab_primary_runtime.tex"))
 
-## ═══ 6. tab_mouse_autosomes_primary ═════════════════════════════════════════
-writeLines(c(
-  "\\begin{tabular}{lrrl}", "\\toprule",
-  "Method & $\\widehat K$ & \\# chr. & Selected chromosomes (\\# markers) \\\\",
-  "\\midrule",
-  "\\textsc{CBF-LMM} & 0 & 0 & (none) \\\\",
-  "BSLMM & 0 & 0 & (none) \\\\",
-  "BayesR & 0 & 0 & (none) \\\\",
-  "SuSiE & 0 & 0 & (none) \\\\",
-  "FaST-LMM & 0 & 0 & (none) \\\\",
-  "\\bottomrule", "\\end{tabular}"),
-  file.path(OUT, "tab_mouse_autosomes_primary.tex"))
-
-## ═══ 7. tab_supp_by_{n,rho,arch,m}_primary ══════════════════════════════════
+## ═══ 6. tab_supp_by_{n,rho,arch,m}_primary ══════════════════════════════════
 supp_axis <- function(ax, var, var_label, levels_fmt) {
   # side-by-side regimes: one row per method and level, sigma_g2 = 0 | 0.5
   D <- read_axis(EX, ax)

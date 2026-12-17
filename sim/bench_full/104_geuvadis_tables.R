@@ -36,6 +36,11 @@ BW <- dcast(rbind(A2, D2), src + locus + rep ~ method, value.var = "f1")
 BLd <- BW[, .(n = .N, d_susie = mean(NB_BF - SuSiE_cs_top), se_susie = se(NB_BF - SuSiE_cs_top),
               d_white = mean(NB_BF - SuSiE_white_cs_top), se_white = se(NB_BF - SuSiE_white_cs_top)), by = locus]
 fwrite(BLd, file.path(out, "regional_bylocus_paired.csv"))
+## by window on the replicates of the dose-response table at sigma_g2 = 0.50 (25 per window), and mean with one window removed
+W5 <- dcast(D[regime == "sg0.50"], locus + rep ~ method, value.var = "f1")[, .(locus, d_susie = NB_BF - SuSiE_cs_top, d_inf = NB_BF - SuSiE_inf)]
+W5p <- W5[, .(n = .N, d_susie = mean(d_susie), se_susie = se(d_susie), d_susieinf = mean(d_inf), se_susieinf = se(d_inf)), by = locus]
+W5p[, `:=`(susie_without = vapply(locus, function(l) mean(W5$d_susie[W5$locus != l]), 0), susieinf_without = vapply(locus, function(l) mean(W5$d_inf[W5$locus != l]), 0))]
+fwrite(W5p, file.path(out, "dose050_bylocus_paired.csv"))
 f3 <- function(x) formatC(x, format = "f", digits = 3); f2 <- function(x) formatC(x, format = "f", digits = 2)
 ## LaTeX 1: structured regimes
 ord <- c("NB_BF", "SuSiE_cs_top", "SuSiE_adj_cs_top", "SuSiE_white_cs_top", "OLS_eBIC", "OLS_adj", "FK_other", "FK_refit", "T1_BF", "SuSiE_pip99")

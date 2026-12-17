@@ -66,8 +66,7 @@ log_det_Zdelta <- function(delta, R_eig) {
 
 #' Apply Z_delta^{-1} to a vector or matrix using cached eigendecomp.
 #' Z_delta^{-1} = U diag(1/(1 + delta*s)) U^T
-#' Used by the joint Bayes-factor variant (Section "Joint Bayesian variant"
-#' of lmm_bayes.tex) where we work directly with V^{-1} = Z_delta^{-1}/sigma^2.
+#' Used where the computation works directly with V^{-1} = Z_delta^{-1}/sigma^2.
 apply_Zdelta_inv <- function(A, delta, R_eig) {
   d <- 1 / (1 + delta * R_eig$s)
   U <- R_eig$U

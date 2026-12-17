@@ -2,7 +2,7 @@
 
 This guide gives, for every table and figure of the manuscript, the command
 that writes it and the runs it depends on. Table numbers are those of the
-submitted version.
+manuscript.
 
 ## Conventions
 
@@ -17,6 +17,7 @@ submitted version.
 - `CBF_GEU_PHENO=adjusted` selects the phenotype of the application (rank-based
   inverse normal transform, then residuals on sex and subpopulation). Outputs
   then carry the suffix `_adj`.
+- The genotype inputs are built once, as described in *Input data* below.
 - `LOCUS_CHR1` and `LOCUS_CHR6` give the paths of the two 1000 Genomes panels
   (see *Data* in `README.md`).
 - `--cores` is the number of parallel processes of a run script.
@@ -33,6 +34,18 @@ v1.2` (SuSiE-inf v1.4, file `susieinf/susieinf.py`), with Python 3.9,
 default of the package), 95% credible sets with purity 0.5, one lead variant
 (largest PIP) per credible set. In the commands below, `<susieinf>` is the
 directory that contains `susieinf.py`.
+
+## Input data
+
+```bash
+Rscript sim/bench_full/00b_prepare_1000g_panels.R      # 1000 Genomes panels, Tables 4, S3, S4, S6, S9 and S12
+Rscript sim/bench_full/26_geuvadis_eqtl.R              # European genotypes of the eight windows, Tables 5 to 7
+Rscript sim/bench_full/26c_geuvadis_yri_windows.R      # Yoruba genotypes of the same windows, Tables 5 and 6
+```
+
+The sample lists, the covariates and the lists of variants are in `data/`. The
+two E-GEUV-1 files named in the *Data* section of `README.md` must be in
+`data/geuvadis/` before the second command.
 
 ## Main text
 
@@ -116,8 +129,9 @@ checks the causal sets against the stored ones and writes the genotypes and
 phenotypes read by the Python script. The SuSiE-inf row of Table 5 and its
 paired differences are therefore computed on the replicates of the other
 rows. The paired differences of the text are in
-`results/bench_full_exact/69_geuvadis_tables/dose_paired.csv` and the
-results by window in `regional_bylocus_paired.csv`.
+`results/bench_full_exact/69_geuvadis_tables/dose_paired.csv`, and the
+differences by window at background variance 0.50, with the means obtained
+when one window is removed, in `dose050_bylocus_paired.csv`.
 
 ### Table 6 (and Table S15)
 
@@ -159,25 +173,40 @@ Table S16 is written to
 
 | Table | Written by | File | Runs |
 |---|---|---|---|
-| S1, validation checks | console output of `sim/validate_lmm_bayes.R` (closed form, global null, stepwise recovery) and `sim/bench_full/88_nbhd_validation.R` (nesting and low-rank updates, last two rows) | typed | none |
+| S1, validation checks | console output of the scripts listed in *Table S1* below | typed | none |
 | S2, controlled design by cell | `95_nbhd_tables.R`, then `99_nbhd_tables_extra.R` | `tab_controlled_by_cell.tex` | as Table 3 |
 | S3, 1000 Genomes panels | `95_nbhd_tables.R` | `tab_primary_semisynth.tex` | as Table 4 |
 | S4, results by panel | `99_nbhd_tables_extra.R` | `tab_semisynth_bylocus_primary.tex` | as Table 4 |
 | S5, BayesB and BayesR, controlled design | `95_nbhd_tables.R`, then `99_nbhd_tables_extra.R` | `tab_mcmc_controlled.tex` | as Table 3 |
 | S6, BayesB and BayesR, 1000 Genomes panels | `95_nbhd_tables.R` | `tab_mcmc_semisynth.tex` | as Table 4 |
-| S7, causal variants in the same block | `99_nbhd_tables_extra.R` | `tab_correlated_causals.tex` | `45_correlated_causals.R --cores 5 --B 100`, then `98_corr_causals_nbhd.R --cores 3` |
-| S8, recall at a common list size | `99_nbhd_tables_extra.R` | `tab_primary_topk.tex` | `10_`, `10b_`, `19_`, `32_topk_exact.R --cores 5` (comparators), then `93_topk_nbhd.R --cores 4` |
+| S7, causal variants in the same block | `99_nbhd_tables_extra.R` | `tab_correlated_causals.tex` | `45_correlated_causals.R --cores 5 --B 100`, then `98_corr_causals_nbhd.R --cores 3 --B 50` |
+| S8, recall at a common list size | `99_nbhd_tables_extra.R` | `tab_primary_topk.tex` | `10_`, `10b_`, `19_`, `32_topk_exact.R --cores 5` (comparators), then `93_topk_nbhd.R --cores 4 --max_n 1000` and `93_topk_nbhd.R --cores 2 --nrep 30` (adds the cells at `n = 3000`, 30 replicates) |
 | S9, sensitivity on the 1000 Genomes panels | `99_nbhd_tables_extra.R` | `tab_sens_semisynth.tex` | as Table 4 |
 | S10, runtime | CBF-LMM row from the console line *pooled over the two regimes* of `99_nbhd_tables_extra.R`. Other rows from `36_make_exact_tables.R`, file `results/bench_full_exact/tables_exact/tab_primary_runtime.tex`, where the row named CBF-LMM is the candidate-only background | assembled | as Table 3 |
-| S11, sensitivity on the reference configuration | `99_nbhd_tables_extra.R` | `tab_sens_reference.tex` | as Table 3, then `97_nbhd_tau_gamma.R --cores 4` |
+| S11, sensitivity on the reference configuration | `99_nbhd_tables_extra.R` | `tab_sens_reference.tex` | as Table 3, then `97_nbhd_tau_gamma.R --cores 4 --nrep 51` |
 | S12, decision rules of SuSiE | `99_nbhd_tables_extra.R` | `tab_pip_thresholds.tex` | `68_susie_decision_rules.R`, `80_semisynth_design_choices.R` |
-| S13, chain length of BayesB and BayesR | `106_mcmc_stability_table.R` | `tab_mcmc_stability.tex` | `44_mcmc_stability.R --cores 5 --B 50` |
+| S13, chain length of BayesB and BayesR | `106_mcmc_stability_table.R` | `tab_mcmc_stability.tex` | `44_mcmc_stability.R --cores 5 --B 10` |
 | S14, prior scenarios | descriptive, coded in `109_geuvadis_priors.R` | | |
 | S15, prior inclusion probabilities | `112_geuvadis_priors_table.R` | `results/bench_full_exact/70_geuvadis_priors/tab_geuvadis_priors.tex` | as Table 6 |
 | S16, prior based on the distance to the TSS | `111_geuvadis_tss_table.R` | `results/bench_full_exact/60_geuvadis_nbhd_adj/tab_geuvadis_tss.tex` | as Table 7 |
 | S17, software and settings of the comparators | descriptive | | |
 
 Files without a directory are written to `CBF_TABLE_DIR`.
+
+### Table S1
+
+| Row | Script |
+|---|---|
+| closed form, global null, stepwise recovery | `sim/validate_lmm_bayes.R` (checks V1, V3 and V5) |
+| quadrature at the first step, grid refinement | `88b_quadrature_checks.R` |
+| quadrature on complete paths | `117_grid_check.R controlled --cores 4` |
+| prior truncation | `46_delta_bounds.R --cores 4` |
+| nesting, low-rank updates | `88_nbhd_validation.R` |
+
+`117_grid_check.R geuvadis` compares the two grids on the 1,040 replicates of
+the GEUVADIS design and needs the `export` step of script `108_`.
+`117_grid_check.R loci` does the same at the eight loci and needs the
+selections of script `91_`.
 
 ## Checking a set of tables
 

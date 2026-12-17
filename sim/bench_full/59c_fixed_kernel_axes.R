@@ -4,7 +4,7 @@
 # Block 2a of the fixed-kernel comparison: the five baseline arms of
 # 03_utils_fixed_kernel.R on EVERY remaining cell of the controlled campaign
 # (axes 01_scaling_n, 02_scaling_rho, 03_arch, 04_scaling_m), regenerating each
-# dataset with the original per-axis seed formula of 40_exact_axes.R so that the
+# dataset with the original per-axis seed formula of 30_exact_rerun.R so that the
 # arms are paired with the exact CBF-LMM fit and with all comparators stored in
 # the campaign payloads. The two cells already covered by
 # 59_fixed_kernel_baselines.R (n = 1000 of axis 01, rho = 0.98 of axis 02) are
@@ -47,7 +47,7 @@ work <- do.call(rbind, lapply(AXES, function(ax) {
 work <- work[!(work$axis == "01_scaling_n" & grepl("^n1000_", work$file)) &
              !(work$axis == "02_scaling_rho" & grepl("^rho0[.]98_", work$file)), ]
 
-parse_cell <- function(axis, file) {     # identical to 40_exact_axes.R
+parse_cell <- function(axis, file) {     # identical to 30_exact_rerun.R
   rep_id <- as.integer(sub(".*_b([0-9]+)\\.rds$", "\\1", file))
   sg     <- as.numeric(sub(".*_sg([0-9.]+)_b[0-9]+\\.rds$", "\\1", file))
   out <- list(rep = rep_id, sg = sg, n = ANCHOR$n, m = ANCHOR$m, rho = ANCHOR$rho,

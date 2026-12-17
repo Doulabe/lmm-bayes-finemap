@@ -31,7 +31,7 @@ arg_val <- function(flag, default) {
 N_CORES <- arg_val("--cores", 5L)
 LIMIT   <- arg_val("--limit", 0L)
 
-# retry-hardened readRDS: rides out transient iCloud/FS read failures
+# retry-hardened readRDS: rides out transient file-system read failures
 read_retry <- function(fn, attempts = 10L) {
   for (att in seq_len(attempts)) {
     p <- tryCatch(readRDS(fn), error = function(e) NULL)

@@ -1,13 +1,10 @@
 # ==============================================================================
 # 42_semisynth_matching.R
-# Rerun the full semi-synthetic 1000G benchmark (all methods) on the canonical
-# exact-era datasets (seed formulas of 33_semisynth_exact.R) and score with
-# BOTH metrics:
-#   - one-to-one maximum-matching LD-aware metrics (new primary)
-#   - legacy bidirectional tagging metrics (continuity check)
-# Selected indices are stored per replicate this time.
-# Integrity check: the legacy-metric CBF rows must reproduce the current
-# Table 4 values exactly (same datasets, same engine, same metric).
+# Rerun the full semi-synthetic 1000G benchmark (all methods) on the 1000 Genomes
+# panels and score with two metrics:
+#   - one-to-one maximum-matching LD-aware metrics (primary)
+#   - bidirectional tagging metrics (columns *_tag)
+# Selected indices are stored per replicate.
 # Output: results/bench_full_exact/42_semisynth_matching/
 # Usage:  Rscript sim/bench_full/42_semisynth_matching.R [--cores 5] [--B 200]
 # ==============================================================================
@@ -36,7 +33,7 @@ arg_val <- function(flag, default) {
 N_CORES <- arg_val("--cores", 5L)
 B       <- arg_val("--B", 200L)
 
-# --- canonical dataset construction (33_semisynth_exact.R) ---
+# --- dataset construction ---
 pick_causals <- function(R, K, seed, r_thr = 0.3) {
   set.seed(seed); m <- nrow(R); sel <- integer(0)
   while (length(sel) < K) {

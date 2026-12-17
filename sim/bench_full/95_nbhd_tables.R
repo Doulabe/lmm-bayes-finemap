@@ -20,7 +20,7 @@ KEEP <- c("cell", "sg", "rep", "method", "K_hat", "precision", "recall", "f1")
 nb <- read.csv(file.path(RT, "59_controlled_nbhd/nbhd_raw.csv")); nb <- nb[nb$method %in% c("NB_BF", "NB_SC", "CBF_LMM"), KEEP]
 su <- read.csv(file.path(RT, "51_susie_rules/susie_rules_raw.csv")); su <- su[su$rule %in% c("cs_top", "pip99"), ]
 su$method <- paste0("SuSiE_", su$rule); su <- su[, KEEP]
-# stored payloads, not the *_raw.csv files: those predate the long-chain BayesR rerun (55_bayesr_long_controlled.R)
+# stored payloads, not the *_raw.csv files: those predate the long-chain BayesR rerun (50_bayesr_long_controlled.R)
 AXC <- file.path(RT, "59_controlled_nbhd/stored_methods_cache.csv")
 if (file.exists(AXC)) ax <- read.csv(AXC) else {
   ax <- do.call(rbind, lapply(c("01_scaling_n", "02_scaling_rho", "03_arch", "04_scaling_m"), function(a)

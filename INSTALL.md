@@ -41,6 +41,12 @@ install.packages(c("susieR", "rrBLUP", "BGLR", "hibayes"))
 
 All packages are on CRAN; no GitHub-only dependencies.
 
+### Command-line tools
+
+`bcftools` (with remote file access), `curl` and `awk` are needed only to build
+the genotype inputs (`00b_prepare_1000g_panels.R`, `26_geuvadis_eqtl.R`,
+`26c_geuvadis_yri_windows.R`).
+
 ## BLAS thread control (critical on macOS)
 
 The framework uses `parallel::mclapply` for cross-replicate
@@ -69,8 +75,11 @@ the framework is operational:
 Rscript sim/validate_lmm_bayes.R
 ```
 
-Expected output: six checks (V1–V6) all reporting `PASS`.  Total
-runtime $\sim 5$ minutes on a single CPU core.
+The script runs five checks (V1–V5) and prints the values reported in
+supplementary Table S1. Expected output: a difference below `1e-10` in V1,
+`0 / 50` candidates with log BF > 3 in V3, and 11 exact recoveries out of 20
+with a mean recall of 1 in V5. Total runtime $\sim 7$ minutes on a single CPU
+core.
 
 ## Reproducing the manuscript benchmark
 

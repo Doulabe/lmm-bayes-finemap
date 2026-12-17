@@ -3,7 +3,7 @@
 Code of the manuscript
 
 > K. N. Doulabe and L. Lakhal-Chaieb, *Adaptive polygenic backgrounds for stepwise
-> variable selection in linear mixed models*, 2026 (submitted).
+> variable selection in linear mixed models*, 2026.
 
 **CBF-LMM** is a stepwise procedure that refines a candidate region into a
 short set of conditionally supported variants. At each step, the selected
@@ -64,6 +64,7 @@ R/
 examples/
   nbhd_example.R          primary procedure on a simulated region
   minimal_example.R       candidate-only background on a simulated region
+data/                     sample and variant lists (no genotype, no expression)
 sim/
   validate_lmm_bayes.R    numerical checks (supplementary Table S1)
   bench_full/             experiments and tables (below)
@@ -79,6 +80,8 @@ the runs it depends on.
 | Script (`sim/bench_full/`) | Content |
 |---|---|
 | `00_config.R` | simulation design, data generator and runners of the external comparators |
+| `00b_prepare_1000g_panels.R` | builds the two 1000 Genomes panels |
+| `26c_geuvadis_yri_windows.R` | extracts the Yoruba genotypes of the eight GEUVADIS windows |
 | `90_controlled_nbhd.R`, `93_topk_nbhd.R` | controlled block-LD design and fixed-size ranking |
 | `89_semisynth_nbhd.R` | 1000 Genomes semi-synthetic experiment (`--sens` for threshold and screening sensitivity) |
 | `100_semisynth_t1_same.R` | stopping-rule ablation of the candidate-only background |
@@ -92,6 +95,7 @@ the runs it depends on.
 | `107_geuvadis_delta.R` | REML variance ratios at the eight loci |
 | `110_geuvadis_tss_prior.R`, `111_geuvadis_tss_table.R` | application with a prior based on the distance to the TSS |
 | `88_nbhd_validation.R` | validation of the low-rank kernel updates against brute force |
+| `88b_quadrature_checks.R`, `46_delta_bounds.R`, `117_grid_check.R` | number of quadrature nodes and truncation of the prior on the variance ratio |
 | `59_`, `59b_`, `59c_fixed_kernel_*.R` | fixed-kernel and least-squares comparators |
 | `68_susie_decision_rules.R` | SuSiE read by credible-set lead and by PIP thresholds |
 | `95_nbhd_tables.R`, `99_nbhd_tables_extra.R`, `106_mcmc_stability_table.R` | tables, written to `results/tables` or to `$CBF_TABLE_DIR` |
@@ -113,20 +117,24 @@ results of the following scripts, on the same replicates.
 
 ## Data
 
-No data are redistributed. All inputs are public.
+All inputs are public. No genotype or expression value is redistributed. The
+folder `data/` ships the lists of samples and variants and the covariates that the
+scripts read ([`data/README.md`](data/README.md)).
 
-- **1000 Genomes panels** (`89_`, `100_`, `42_`, `51_`). Two regional panels of
-  the phase-3 EUR sample (`n = 503`, MAF >= 0.05), chromosome 1
-  (`m = 1,493`) and chromosome 6 (`m = 2,143`). Each is an `.rds` list with
-  `G` (n x m dosages 0/1/2), `R` (LD matrix) and `pos`. Their paths are given
-  by the environment variables `LOCUS_CHR1` and `LOCUS_CHR6`, with defaults
+- **1000 Genomes panels** (`42_`, `51_`, `80_`, `89_`, `100_`). Two regional panels
+  of the phase-3 EUR sample (`n = 503`, MAF >= 0.05, GRCh37), chromosome 1,
+  50.0–51.5 Mb (`m = 1,493`) and chromosome 6, 44.0–45.0 Mb (`m = 2,143`).
+  `00b_prepare_1000g_panels.R` builds them from the phase-3 VCF files. Each panel is
+  an `.rds` list with `G` (n x m dosages 0/1/2), `R` (LD matrix) and `pos`. The
+  environment variables `LOCUS_CHR1` and `LOCUS_CHR6` give their paths, with defaults
   `data/1000g/locus_chr1_1000g.rds` and `data/1000g/locus_chr6_1000g.rds`.
-- **GEUVADIS** (`26_`, `91_`, `102_`, `103_`). Expression from ArrayExpress
-  E-GEUV-1 and 1000 Genomes phase-3 genotypes of eight cis windows, under
-  `data/geuvadis/`. `26_geuvadis_eqtl.R` documents the files for the European
-  sample (`loci/`). Scripts `102_` and `103_` also read the same
-  windows for the Yoruba sample (`loci_yri/`), the sample lists and
-  `geuvadis_covariates.csv` with one `sex` and one `ancestry` label per sample.
+- **GEUVADIS** (`26_`, `91_`, `102_`, `103_`). Two files of ArrayExpress E-GEUV-1 are
+  placed in `data/geuvadis/`, the expression levels
+  (`GD462.GeneQuantRPKM.50FN.samplename.resk10.txt.gz`) and the European list of best
+  associations (`EUR373.gene.cis.FDR5.best.rs137.txt.gz`). `26_geuvadis_eqtl.R` writes
+  the European genotypes of the eight cis windows to `data/geuvadis/loci/`, then
+  `26c_geuvadis_yri_windows.R` writes the Yoruba genotypes of the same windows to
+  `data/geuvadis/loci_yri/`.
   The application reported in the manuscript uses `CBF_GEU_PHENO=adjusted` for
   scripts `34_`, `59b_`, `91_`, `26b_` and `96_`: the expression is rank-based
   inverse normal transformed and residualized on sex and subpopulation, and the
@@ -149,11 +157,11 @@ v1.4), as described in [`REPRODUCE.md`](REPRODUCE.md).
 ## Citation
 
 ```
-@article{Doulabe2026CBFLMM,
+@unpublished{Doulabe2026CBFLMM,
   author  = {Doulabe, Kossi N. and Lakhal-Chaieb, Lajmi},
   title   = {Adaptive polygenic backgrounds for stepwise variable
              selection in linear mixed models},
-  journal = {(submitted)},
+  note    = {Manuscript},
   year    = {2026}
 }
 ```

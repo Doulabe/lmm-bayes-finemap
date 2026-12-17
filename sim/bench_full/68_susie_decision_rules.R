@@ -2,7 +2,7 @@
 # 68_susie_decision_rules.R
 #
 # SuSiE on every cell of the controlled campaign at its usual decision rules,
-# regenerating each dataset with the per-axis seed formula of 40_exact_axes.R
+# regenerating each dataset with the per-axis seed formula of 30_exact_rerun.R
 # (seed check against the stored truth). For each replicate the selection is
 # recorded under PIP > 0.5, PIP > 0.9, PIP > 0.99 and "top-PIP variant of each
 # 95% credible set", together with credible-set coverage of the causal variants.
@@ -35,7 +35,7 @@ work <- do.call(rbind, lapply(AXES, function(ax) {
 # as in every pooled statistic of the campaign
 work <- work[!grepl("^(rho0[.]95|sigmedium|m05000)_", work$file), ]
 
-parse_cell <- function(axis, file) {     # identical to 40_exact_axes.R
+parse_cell <- function(axis, file) {     # identical to 30_exact_rerun.R
   rep_id <- as.integer(sub(".*_b([0-9]+)\\.rds$", "\\1", file))
   sg     <- as.numeric(sub(".*_sg([0-9.]+)_b[0-9]+\\.rds$", "\\1", file))
   out <- list(rep = rep_id, sg = sg, n = ANCHOR$n, m = ANCHOR$m, rho = ANCHOR$rho,

@@ -1,11 +1,11 @@
 # ==============================================================================
 # 97_nbhd_tau_gamma.R
-# Leave-neighbourhood-out mixed-model selection (04_utils_lno_kernel.R, thr =
-# 0.25, top_c = 30) on the 16 unique cells of the controlled campaign, each
-# dataset regenerated with the per-axis seed formula of 40_exact_axes.R (truth
+# Leave-neighbourhood-out mixed-model selection (R/CBF_LMM_nbhd.R, thr =
+# 0.25, top_c = 30) on the reference configuration of the controlled campaign, each
+# dataset regenerated with the per-axis seed formula of 30_exact_rerun.R (truth
 # checked against the stored payload). The stored CBF-LMM selection is carried
 # over for paired comparison.
-# Output: results/bench_full_exact/63_nbhd_tau_gamma/<axis>/<file> + lno_raw.csv
+# Output: results/bench_full_exact/63_nbhd_tau_gamma/<axis>/<file> + nbhd_raw.csv
 # Usage:  Rscript sim/bench_full/97_nbhd_tau_gamma.R [--cores 4] [--max_n 1000] [--nrep 100]
 # ==============================================================================
 Sys.setenv(OPENBLAS_NUM_THREADS = "1", OMP_NUM_THREADS = "1", VECLIB_MAXIMUM_THREADS = "1", MKL_NUM_THREADS = "1")
@@ -31,7 +31,7 @@ work <- do.call(rbind, lapply(AXES, function(ax) {
 # as in every pooled statistic of the campaign
 work <- work[!grepl("^(rho0[.]95|sigmedium|m05000)_", work$file), ]
 
-parse_cell <- function(axis, file) {     # identical to 40_exact_axes.R
+parse_cell <- function(axis, file) {     # identical to 30_exact_rerun.R
   rep_id <- as.integer(sub(".*_b([0-9]+)\\.rds$", "\\1", file))
   sg     <- as.numeric(sub(".*_sg([0-9.]+)_b[0-9]+\\.rds$", "\\1", file))
   out <- list(rep = rep_id, sg = sg, n = ANCHOR$n, m = ANCHOR$m, rho = ANCHOR$rho,
@@ -69,7 +69,7 @@ one_file <- function(axis, file) {
   d  <- gen_dataset(n = pc$n, m = pc$m, rho = pc$rho, K_true = length(pc$beta), beta_true = pc$beta,
                     sigma_g2 = pc$sg, block_size = ANCHOR$block_size, seed = pc$seed)
   orig <- readRDS(file.path(IN_ROOT, axis, file)); stopifnot(identical(sort(orig$truth), sort(d$truth)))
-  X <- d$X   # as in 40_exact_axes.R (gen_dataset returns standardized columns)
+  X <- d$X   # as in 30_exact_rerun.R (gen_dataset returns standardized columns)
   t0 <- proc.time()[["elapsed"]]; eg <- eigen(tcrossprod(X), symmetric = TRUE); arms <- PRIMARY
   if (grepl("^n1000_", file)) arms <- c(arms, SENSARMS)   # sensitivity on the reference configuration only
   fits <- lapply(arms, function(a) { t1 <- proc.time()[["elapsed"]]; f <- fit_arm(a, d$y, X, eg, ANCHOR$K_max); f$el <- proc.time()[["elapsed"]] - t1; f })

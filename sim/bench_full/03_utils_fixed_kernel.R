@@ -3,8 +3,7 @@
 #  Stepwise baselines with a FIXED regional kernel (MLMM / StepLMM scheme,
 #  EMMAX-type conditional scan, MLMe-type candidate exclusion) and conditional
 #  OLS stepwise regression, all with the profile-ML eBIC stopping rule of
-#  CBF-LMM (or a Bonferroni rule). The scripts 14, 14b, 14c, 27 and 27c of
-#  calibration/ use stepwise_baseline() (conditional OLS stepwise regression).
+#  CBF-LMM (or a Bonferroni rule). Used by 59_, 59b_, 59c_, 80_, 102_ and 103_.
 #  Requires R/CBF_LMM_exact.R (exact_pieces_at_delta, neg2_profile_ml) to be
 #  sourced first.
 #

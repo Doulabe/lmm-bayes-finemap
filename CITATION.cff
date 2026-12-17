@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 title: >-
- Adaptive polygenic backgrounds for stepwise variable
+  Adaptive polygenic backgrounds for stepwise variable
   selection in linear mixed models
 message: >-
   If you use this software, please cite both the manuscript and the
@@ -21,25 +21,24 @@ authors:
       Québec, Canada
 abstract: >-
   CBF-LMM is a conditional Bayes-factor stepwise procedure for
-  refining candidate regions under an adaptive linear mixed-model
-  polygenic background that excludes the candidate under
-  evaluation.  At
-  each step the candidate-specific marginal likelihood integrates the
-  residual variance analytically and the variance-component ratio is
-  numerically marginalised by one-dimensional Gauss-Legendre
-  quadrature; model growth is controlled by a profile-maximum-likelihood
-  extended BIC on the full accepted model.  The
-  conditional Bayes factor recovers Wakefield's approximate Bayes
-  factor asymptotically in the residual degrees of freedom.  A plug-in REML evaluation of the
-  variance-component ratio and a posterior-score stopping rule are
-  provided as sensitivity options, and an exploratory joint
-  Schur-complement score is retained for future development.
+  refining a candidate region in a linear mixed model with an adaptive
+  polygenic background. At each step, the covariance of a candidate is
+  built from the regional markers outside the linkage-disequilibrium
+  neighbourhoods of that candidate and of the selected variants. The
+  residual variance is integrated analytically, the variance-component
+  ratio is integrated by Gauss-Legendre quadrature, and candidates can
+  receive individual prior inclusion probabilities. Model growth is
+  controlled by a profile-likelihood extended BIC that compares the
+  current and the enlarged models under a common kernel. The repository
+  contains the R implementation and the scripts of the simulations, of
+  the GEUVADIS application and of the tables and figures.
 keywords:
   - "Bayesian variable selection"
   - "linear mixed model"
   - "Bayes factor"
   - "genetic fine-mapping"
   - "polygenic background"
+  - "linkage disequilibrium"
   - "stepwise selection"
   - "extended BIC"
   - "Gauss-Legendre quadrature"
@@ -57,4 +56,3 @@ preferred-citation:
       given-names: "Lajmi"
       orcid: "https://orcid.org/0000-0002-8358-4392"
   year: 2026
-  journal: "(submitted)"

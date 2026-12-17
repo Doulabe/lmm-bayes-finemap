@@ -1,12 +1,12 @@
 # ==============================================================================
 # 98_corr_causals_nbhd.R
-# Same-block correlated-causal stress test of 53_correlated_causals.R, rerun
+# Same-block correlated-causal stress test of 45_correlated_causals.R, rerun
 # with the leave-neighbourhood-out procedure (thr = 0.25, top_c = 30), its REML
 # plug-in / score variant and the two SuSiE decision rules. Each dataset is
-# regenerated with the seed formula of 53 and the stored selections of the
+# regenerated with the seed formula of 45_ and the stored selections of the
 # candidate-only procedure and of the other comparators are carried over.
 # Output: results/bench_full_exact/64_corr_causals_nbhd/ + corr_nbhd_raw.csv
-# Usage:  Rscript sim/bench_full/98_corr_causals_nbhd.R [--cores 3]
+# Usage:  Rscript sim/bench_full/98_corr_causals_nbhd.R [--cores 3] [--B 50]
 # ==============================================================================
 Sys.setenv(OPENBLAS_NUM_THREADS = "1", OMP_NUM_THREADS = "1", VECLIB_MAXIMUM_THREADS = "1", MKL_NUM_THREADS = "1")
 suppressPackageStartupMessages(library(parallel))
@@ -17,7 +17,7 @@ args <- commandArgs(trailingOnly = TRUE)
 arg_val <- function(flag, default) { i <- match(flag, args); if (!is.na(i) && i < length(args)) as.integer(args[i + 1L]) else default }
 N_CORES <- arg_val("--cores", 3L); B <- arg_val("--B", 100L)
 N <- 1000L; M <- 5000L; TRUTH <- c(1L, 3L, 5L); BETA <- c(0.8, 0.4, 0.4)
-gen_correlated <- function(n, m, rho, truth, beta, sigma_g2, seed, block_size = 10L) {   # identical to 53
+gen_correlated <- function(n, m, rho, truth, beta, sigma_g2, seed, block_size = 10L) {   # identical to 45_correlated_causals.R
   set.seed(seed)
   Z <- matrix(rnorm(n * m), n, m)
   ar1 <- function(p, r) outer(seq_len(p), seq_len(p), function(a, b) r^abs(a - b))
